@@ -51,7 +51,7 @@ class MPBApp {
     bindChrome() {
         const loginBtn = document.getElementById('login-btn');
         const howBtn = document.getElementById('how-btn');
-        const header = document.querySelector('.site-header');
+        const header = document.querySelector('.site-header, papacito-barra');
         const toggle = document.getElementById('nav-toggle');
 
         const closeMenu = () => {
@@ -92,6 +92,10 @@ class MPBApp {
         });
 
         bindLangSwitch();
+        // Barra común de PapacitoOS: si cambia el idioma desde ahí, el asistente también cambia.
+        document.addEventListener('papacito:idioma', (e) => {
+            if (e.detail && e.detail.lang && e.detail.lang !== getLang()) applyLang(e.detail.lang);
+        });
         document.addEventListener('mpb:lang', () => {
             if (this.currentView === 'wizard' && this.wizard) {
                 this.wizard.render();

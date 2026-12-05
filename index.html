@@ -21,39 +21,24 @@
     <link rel="stylesheet" href="/juice/1.0.1/juice.css">
     <link rel="stylesheet" href="/juice/1.0.1/juice-menu.css">
     <link rel="stylesheet" href="css/juice-overrides.css">
+    <link rel="stylesheet" href="/papacito-shell/1.0.0/papacito-shell.css">
+    <link rel="stylesheet" href="css/papacito-shell-puente.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body>
-    <header class="site-header">
-        <div class="container header-row">
-            <a class="wordmark" href="https://jorgesuarez.com.mx/">JorgeSuarez<span>.com.mx</span></a>
-            <div class="header-actions">
-                <div class="lang" role="group" aria-label="Idioma / Language">
-                    <button type="button" data-lang-btn="es" aria-pressed="true">ES</button>
-                    <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
-                </div>
-                <button type="button" class="juice-sfx" aria-pressed="false" aria-label="Activar sonido">🔇</button>
-                <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
-                    <span class="nav-toggle__bars" aria-hidden="true"></span>
-                </button>
-            </div>
-            <nav class="header-tools" id="site-menu">
-                <div class="lang lang-in-menu" role="group" aria-label="Idioma / Language">
-                    <button type="button" data-lang-btn="es" aria-pressed="true">ES</button>
-                    <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
-                </div>
-                <a href="#how-it-works" class="btn btn-secondary btn-sm" id="how-btn">
-                    <span data-lang="es">Cómo funciona</span>
-                    <span data-lang="en" hidden>How it works</span>
-                </a>
-                <button class="btn btn-primary btn-sm jz-antic" id="login-btn" type="button" data-jz="jz-tap">
-                    <span data-lang="es">Acceso VIP</span>
-                    <span data-lang="en" hidden>VIP Access</span>
-                </button>
-            </nav>
+    <papacito-barra moki-src="/brand/0.3/moki-parche-derecho-80.webp" sitio="Master Prompt Builder" sitio-url="https://mpb.jorgesuarez.com.mx/" alcance="publico" idioma-clave="mpb-lang">
+        <div data-ps-slot="acciones">
+            <a href="#how-it-works" class="btn btn-secondary btn-sm" id="how-btn" data-tip="Te explica en 3 pasos cómo se arma tu prompt" data-tip-en="Shows in 3 steps how your prompt gets built">
+                <span data-lang="es">Cómo funciona</span>
+                <span data-lang="en" hidden>How it works</span>
+            </a>
+            <button class="btn btn-primary btn-sm jz-antic" id="login-btn" type="button" data-jz="jz-tap" data-tip="Entra con tu cuenta para guardar tus prompts" data-tip-en="Sign in to save your prompts">
+                <span data-lang="es">Acceso VIP</span>
+                <span data-lang="en" hidden>VIP Access</span>
+            </button>
         </div>
-    </header>
+    </papacito-barra>
 
     <div id="app"></div>
 
@@ -79,6 +64,7 @@
         </div>
     </footer>
 
+    <script src="/papacito-shell/1.0.0/papacito-shell.js" defer></script>
     <script src="/juice/1.0.1/juice.js" defer></script>
     <script src="/juice/1.0.1/juice-menu.js" defer></script>
     <script src="js/juice-bind.js" defer></script>
