@@ -1,0 +1,15 @@
+/* Puente entre MPB y la barra común de PapacitoOS (papacito-shell 1.0.0).
+   La barra común es sticky, así que el cuerpo ya no necesita el hueco de la barra fija vieja. */
+body.ps-body{padding-top:0!important}
+/* La textura oficial del brandkit es la de puntos (la pone el shell); la cuadrícula vieja se apaga. */
+.bg-grid{display:none!important}
+.ps-acciones .btn{white-space:nowrap}
+
+/* MPB mete «Cómo funciona» y «Acceso VIP» en la barra, así que las migas
+   se quedan sin espacio en escritorio. A 1280px o menos bajan a una segunda
+   fila (el shell común solo lo hacía a 860px). El recorte con puntos suspensivos
+   vive en papacito-shell.css para que no se encimen a ningún ancho. */
+@media (max-width:1280px){
+  .ps-crumbs{order:9;flex-basis:100%;overflow-x:auto;scrollbar-width:none}
+  .ps-bar .os-chrome-row,.ps-bar__row{flex-wrap:wrap}
+}

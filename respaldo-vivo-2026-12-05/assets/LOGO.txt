@@ -1,0 +1,3 @@
+logo.png es binario (143650 bytes, sha256 3e08da10bf515e3c2e8b... ver MANIFIESTO.json).
+Copia idéntica en el commit 5268092:assets/logo.png.
+Para armarlo desde este texto: base64 -d assets/logo.png.base64 > assets/logo.png
