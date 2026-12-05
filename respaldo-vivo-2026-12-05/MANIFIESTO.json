@@ -1,0 +1,73 @@
+{
+  "tomado": "2026-12-05 16:08 America/Mexico_City (aprox)",
+  "url": "https://mpb.jorgesuarez.com.mx/",
+  "commit_git_equivalente": "5268092c5204e6b168b5cc25d4aeb1dca4020ba5",
+  "nota": "css/, js/, assets/ e index.html son el árbol de ese commit, idéntico a lo que sirve el Worker (comprobado por sha256 el 5-dic-2026). index.vivo.html es el HTML tal como lo devolvió el borde ese día: el mismo index más pulso-inyector y, a veces, el faro de Cloudflare. Para volver atrás se despliega index.html (el del commit), no index.vivo.html.",
+  "archivos": [
+    {
+      "path": "assets/favicon.svg",
+      "bytes": 524,
+      "sha256": "9657f3ea780a7b981dacf4404a227be856888874a44cba08207bd73d6107920f"
+    },
+    {
+      "path": "assets/logo.png",
+      "bytes": 143650,
+      "sha256": "3e08da10bf51ca0a11e38e9e2497441747015e0a322d353fb21813684bcc7209"
+    },
+    {
+      "path": "css/animations.css",
+      "bytes": 6868,
+      "sha256": "871bc7d442cb2fbed9850fcec54dcfdb513407c4a9bff802af66a9af91f3c324"
+    },
+    {
+      "path": "css/styles.css",
+      "bytes": 14522,
+      "sha256": "fed3eb4b500d52bea47e3a355f6ab3a5d5cd5469546b740e4d15e807804852ae"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1178,
+      "sha256": "d23a8055008cbc54f65bad5b302dd1a6d16f5249e200221e92b3e5b6683071e4"
+    },
+    {
+      "path": "index.vivo.html",
+      "bytes": 1390,
+      "sha256": "1e5f35daef4a539056cb6438ae8b5ad405e375727dc8893c94940dc38443924d"
+    },
+    {
+      "path": "js/app.js",
+      "bytes": 43200,
+      "sha256": "162dffbc9239e8ad4af451b5ae69ea0ba32dd20bba747457f756ba70ab002154"
+    },
+    {
+      "path": "js/data.js",
+      "bytes": 7866,
+      "sha256": "438f437fc3b846300839afee666cb1f9f551fa954a6b47770384d58b9ac54691"
+    },
+    {
+      "path": "js/export.js",
+      "bytes": 5888,
+      "sha256": "d4ec88f257bfcdb137cf667fbd5eabbbe5667d9260ad309714f3b4f459605069"
+    },
+    {
+      "path": "js/generator.js",
+      "bytes": 5413,
+      "sha256": "565a123de25f0ebee8cffaf89a0e17f0ad74fc3fa4261a3aaa90c9ea33bd44a8"
+    },
+    {
+      "path": "js/storage.js",
+      "bytes": 2875,
+      "sha256": "36575427f20ca54fbd779e5641268ec3f3fae9948a91d023b66f3612eaf3cc98"
+    },
+    {
+      "path": "js/supabase.js",
+      "bytes": 697,
+      "sha256": "f427ed8607083e4ec7bc3bd77945bd4ac529e7cab2383e412c004bbfda742cf8"
+    },
+    {
+      "path": "js/wizard.js",
+      "bytes": 26612,
+      "sha256": "85c3c75fa7939de2e2dfccba9d78545cdd04b30a09bb0d9d8af281b7eacbcf41"
+    }
+  ]
+}
