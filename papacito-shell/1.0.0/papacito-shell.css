@@ -153,6 +153,12 @@ papacito-pie{display:block}
   .ps-plegar{display:none}
   .papacito-footer__sign{margin-left:0}
 }
+@media (max-width:420px){
+  /* Celular angosto: todo el set de botones cabe en una sola fila (con Sala son 6). */
+  .ps-tools{gap:3px}
+  .ps-tools .ps-btn,.ps-bar .jz-dock>button,.ps-bar .jz-dock>.juice-sfx{min-width:40px!important;padding:0!important}
+  .ps-bar .os-chrome-row,.ps-bar__row{padding:4px 6px}
+}
 @media (max-width:400px){
   .ps-home .wordmark{display:none}
   .ps-grid{grid-template-columns:1fr}
