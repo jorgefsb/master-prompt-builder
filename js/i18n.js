@@ -1,6 +1,9 @@
 const LANG_KEY = 'mpb-lang';
 
 export function getLang() {
+    /* ?lang=en / ?lang=es manda (mismo patrón que jorgesuarez.com.mx y os); luego lo guardado; español por defecto. */
+    const q = new URLSearchParams(location.search).get('lang');
+    if (q === 'en' || q === 'es') return q;
     return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'es';
 }
 
