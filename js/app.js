@@ -263,16 +263,16 @@ class MPBApp {
                                 <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--brand-border, #8A7E70);"></div>
                                 <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--brand-accent, #FF6B35);"></div>
                                 <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--brand-text-muted, #B7B3AD);"></div>
-                                <span style="margin-left: 10px; font-size: 0.75rem; color: var(--color-text-tertiary); font-family: var(--brand-font-body, Inter, sans-serif);">mi_identidad_profesional.md</span>
+                                <span style="margin-left: 10px; font-size: 0.75rem; color: var(--color-text-tertiary); font-family: var(--brand-font-body, Inter, sans-serif);"><span data-lang="es">mi_identidad_profesional.md</span><span data-lang="en" hidden>my_professional_identity.md</span></span>
                             </div>
                             <div style="font-family: var(--brand-font-body, Inter, sans-serif); font-size: 0.9rem; line-height: 1.8;">
-                                <span style="color: var(--color-accent-primary);"># MI ARCHITECTURA MENTAL</span><br>
-                                <span style="color: var(--color-text-secondary);">Actúa como un CTO orientado a escalabilidad y seguridad.</span><br>
-                                <span style="color: var(--color-accent-primary);"># PREFERENCIAS DE COMUNICACIÓN</span><br>
-                                <span style="color: var(--color-text-secondary);">Tono directo, técnico, sin introducciones ni despedidas.</span><br>
-                                <span style="color: var(--color-accent-primary);"># REGLAS DE EJECUCIÓN</span><br>
-                                <span style="color: var(--color-text-secondary);">1. Si el código no tiene tests unitarios, no lo entregues.</span><br>
-                                <span style="color: var(--color-text-secondary);">2. Optimiza para legibilidad por encima de complejidad.</span>
+                                <span style="color: var(--color-accent-primary);"><span data-lang="es"># MI ARQUITECTURA MENTAL</span><span data-lang="en" hidden># MY MENTAL ARCHITECTURE</span></span><br>
+                                <span style="color: var(--color-text-secondary);"><span data-lang="es">Actúa como un CTO orientado a escalabilidad y seguridad.</span><span data-lang="en" hidden>Act like a CTO focused on scalability and security.</span></span><br>
+                                <span style="color: var(--color-accent-primary);"><span data-lang="es"># PREFERENCIAS DE COMUNICACIÓN</span><span data-lang="en" hidden># COMMUNICATION PREFERENCES</span></span><br>
+                                <span style="color: var(--color-text-secondary);"><span data-lang="es">Tono directo, técnico, sin introducciones ni despedidas.</span><span data-lang="en" hidden>Direct, technical tone, no intros or sign-offs.</span></span><br>
+                                <span style="color: var(--color-accent-primary);"><span data-lang="es"># REGLAS DE EJECUCIÓN</span><span data-lang="en" hidden># EXECUTION RULES</span></span><br>
+                                <span style="color: var(--color-text-secondary);"><span data-lang="es">1. Si el código no tiene tests unitarios, no lo entregues.</span><span data-lang="en" hidden>1. If the code has no unit tests, don't ship it.</span></span><br>
+                                <span style="color: var(--color-text-secondary);"><span data-lang="es">2. Optimiza para legibilidad por encima de complejidad.</span><span data-lang="en" hidden>2. Optimize for readability over complexity.</span></span>
                             </div>
                             <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 60px; background: linear-gradient(transparent, #0A0A0A); border-radius: 0 0 20px 20px;"></div>
                         </div>
@@ -311,10 +311,10 @@ class MPBApp {
                         <div class="card animate-slide-in-right" style="flex: 1; min-width: 0; background: var(--brand-background, #0A0A0A); padding: 32px;">
                             <div style="font-family: var(--brand-font-body, Inter, sans-serif); font-size: 0.9rem;">
                                 <div class="mb-4" style="color: var(--color-text-tertiary); border-bottom: 1px solid var(--brand-border, #8A7E70); padding-bottom: 8px;"><span data-lang="es">CASO REAL: SIN MASTER PROMPT</span><span data-lang="en" hidden>REAL CASE: NO MASTER PROMPT</span></div>
-                                <div class="mb-2" style="color: var(--color-accent-primary);">> Tú: Necesito el esquema de...</div>
-                                <div class="mb-4" style="opacity: 0.6;">AI: Claro, aquí tienes un ejemplo genérico usando bibliotecas que no usas...</div>
-                                <div class="mb-2" style="color: var(--color-accent-primary);">>> Tú: No, recuerda que uso SQL y preferimos...</div>
-                                <div style="color: var(--brand-accent, #FF6B35); font-weight: 700;">[TIEMPO PERDIDO: 8 MINUTOS]</div>
+                                <div class="mb-2" style="color: var(--color-accent-primary);"><span data-lang="es">> Tú: Necesito el esquema de...</span><span data-lang="en" hidden>> You: I need the schema for...</span></div>
+                                <div class="mb-4" style="opacity: 0.6;"><span data-lang="es">AI: Claro, aquí tienes un ejemplo genérico usando bibliotecas que no usas...</span><span data-lang="en" hidden>AI: Sure, here's a generic example using libraries you don't use...</span></div>
+                                <div class="mb-2" style="color: var(--color-accent-primary);"><span data-lang="es">>> Tú: No, recuerda que uso SQL y preferimos...</span><span data-lang="en" hidden>>> You: No, remember I use SQL and we prefer...</span></div>
+                                <div style="color: var(--brand-accent, #FF6B35); font-weight: 700;"><span data-lang="es">[TIEMPO PERDIDO: 8 MINUTOS]</span><span data-lang="en" hidden>[TIME LOST: 8 MINUTES]</span></div>
                             </div>
                         </div>
                     </div>
