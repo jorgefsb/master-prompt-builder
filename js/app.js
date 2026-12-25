@@ -233,7 +233,7 @@ class MPBApp {
                             <span data-lang="en" hidden>Answer a few questions about yourself once and get your Master Prompt: a text you paste into ChatGPT, Claude or Gemini so it already knows who you are, what you do and how you like your answers.</span>
                         </p>
                         <button class="btn btn-cta btn-lg jz-antic" id="start-btn" type="button" data-jz="jz-tap">
-                            <span data-lang="es">Crear mi Master Prompt gratis</span><span data-lang="en" hidden>Create my free Master Prompt</span>
+                            <span data-lang="es">Crear el mío gratis</span><span data-lang="en" hidden>Create mine for free</span>
                         </button>
                         <p class="mpb-note"><span data-lang="es">Para quien ya usa IA. Sin tarjeta de crédito.</span><span data-lang="en" hidden>For people already using AI. No credit card required.</span></p>
                     </div>

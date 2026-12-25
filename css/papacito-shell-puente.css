@@ -4,10 +4,3 @@ body.ps-body{padding-top:0!important}
 /* La textura oficial del brandkit es la de puntos (la pone el shell); la cuadrícula vieja se apaga. */
 .bg-grid{display:none!important}
 .ps-acciones .btn{white-space:nowrap}
-
-/* La barra de MPB ya lleva sólo iconos a la derecha (css/portada.css), así que las migas
-   caben en la misma fila desde 1000 px. Más abajo pasan a una segunda fila. */
-@media (max-width:1000px){
-  .ps-crumbs{order:9;flex-basis:100%;overflow-x:auto;scrollbar-width:none}
-  .ps-bar .os-chrome-row,.ps-bar__row{flex-wrap:wrap}
-}

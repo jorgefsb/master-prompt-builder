@@ -38,6 +38,10 @@
                 <span data-lang="es">Acceso VIP</span>
                 <span data-lang="en" hidden>VIP Access</span>
             </button>
+            <button class="btn btn-secondary btn-sm mpb-buscar" type="button" data-ps-accion="buscar" data-jz="jz-tap">
+                <span data-lang="es">Buscar otro sitio</span>
+                <span data-lang="en" hidden>Find another site</span>
+            </button>
         </div>
     </papacito-barra>
 
@@ -45,22 +49,23 @@
 
     <footer class="papacito-footer" data-footer-version="1.0.0">
         <div class="container">
-            <div class="papacito-footer__identity">
+            <div class="mpb-pie__marca">
                 <a class="wordmark" href="https://jorgesuarez.com.mx/">JorgeSuarez<span>.com.mx</span></a>
-                <p>Master Prompt Builder</p>
+                <p class="papacito-footer__signature">
+                    <span data-lang="es">Hecho con amor ❤️🎮 por <a href="https://jorgesuarez.com.mx/">JorgeSuarez.com.mx</a></span>
+                    <span data-lang="en" hidden>Made with love ❤️🎮 by <a href="https://jorgesuarez.com.mx/">JorgeSuarez.com.mx</a></span>
+                </p>
+                <p class="mpb-pie__nota">© 2026 Master Prompt Builder</p>
             </div>
-            <p class="papacito-footer__signature">
-                <span data-lang="es">Hecho con amor ❤️🎮 por <a href="https://jorgesuarez.com.mx/">JorgeSuarez.com.mx</a></span>
-                <span data-lang="en" hidden>Made with love ❤️🎮 by <a href="https://jorgesuarez.com.mx/">JorgeSuarez.com.mx</a></span>
-            </p>
-            <a class="home-back" href="https://jorgesuarez.com.mx/">← JorgeSuarez.com.mx</a>
-            <div class="papacito-footer__meta">
-                <p>© 2026 Master Prompt Builder</p>
-                <p>
+            <div class="mpb-pie__datos">
+                <p class="mpb-pie__nota">
                     <span data-lang="es">Privacidad: tus respuestas se guardan en este navegador. Si dejas tu correo en Acceso VIP, ese sí lo guardamos.</span>
                     <span data-lang="en" hidden>Privacy: your answers are saved in this browser. If you leave your email in VIP Access, we do store that.</span>
-                    <a href="https://github.com/jorgefsb/master-prompt-builder">GitHub</a>
                 </p>
+                <!-- js/juice-bind.js pone aquí el control de animación; el de sonido se queda en la barra. -->
+                <div class="mpb-pie__controles" id="mpb-controles">
+                    <a href="https://github.com/jorgefsb/master-prompt-builder">GitHub</a>
+                </div>
             </div>
         </div>
     </footer>
