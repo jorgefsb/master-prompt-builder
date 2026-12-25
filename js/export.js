@@ -79,7 +79,7 @@ export const exportFunctions = {
                         background: var(--brand-paper, #F4E8D5);
                         color: var(--brand-ink, #22211F);
                     }
-                    h1 { color: var(--brand-accent, #FF6B35); border-bottom: 2px solid var(--brand-accent, #FF6B35); padding-bottom: 10px; }
+                    h1 { color: var(--brand-ink, #22211F); border-bottom: 2px solid var(--brand-accent, #FF6B35); padding-bottom: 10px; }
                     h2, h3 { color: var(--brand-ink, #22211F); margin-top: 30px; }
                     ul { margin: 10px 0; }
                     li { margin: 5px 0; }
@@ -130,14 +130,14 @@ export const exportFunctions = {
             <body>
                 <div class="no-print">
                     <button type="button" onclick="window.print()">
-                        🖨️ Imprimir / Guardar como PDF
+                        Imprimir / Guardar como PDF
                     </button>
                 </div>
                 
                 ${this.markdownToHtml(content)}
                 
                 <div class="instructions">
-                    <h3>📖 Cómo usar tu Master Prompt</h3>
+                    <h3>Cómo usar tu Master Prompt</h3>
                     <p><strong>ChatGPT:</strong> Ve a Settings → Personalization → Custom Instructions y pega tu prompt.</p>
                     <p><strong>Claude:</strong> Crea un nuevo Project y pega el prompt en las instrucciones del proyecto.</p>
                     <p><strong>Otros AI:</strong> Pega el prompt al inicio de cada conversación nueva.</p>

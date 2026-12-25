@@ -22,7 +22,9 @@ class MPBApp {
         applyLang(getLang());
 
         // Verificar sesión de Supabase
-        const { data: { session } } = await supabase.auth.getSession();
+        let session = null;
+        try { session = (await supabase?.auth.getSession())?.data?.session || null; }
+        catch (err) { console.warn('Sesión no disponible:', err); }
         this.user = session?.user || null;
 
         // Verificar si hay datos guardados localmente
@@ -37,7 +39,7 @@ class MPBApp {
         }
 
         // Suscribirse a cambios de autenticación
-        supabase.auth.onAuthStateChange((event, session) => {
+        supabase?.auth.onAuthStateChange((event, session) => {
             if (event === 'SIGNED_IN') {
                 this.user = session.user;
                 this.handleUserLoggedIn(this.user);
@@ -70,7 +72,7 @@ class MPBApp {
             howBtn.addEventListener('click', (e) => {
                 e.preventDefault();
                 closeMenu();
-                this.showOnboarding();
+                this.showHowItWorks();
             });
         }
         if (toggle && header) {
@@ -118,6 +120,17 @@ class MPBApp {
         }
     }
 
+    showHowItWorks() {
+        const panel = document.getElementById('ps-apps');
+        const close = panel && !panel.hidden && panel.querySelector('[data-ps-accion="cerrar-apps"]');
+        if (close) close.click();
+        if (!document.getElementById('how-it-works')) this.showLanding();
+        const steps = document.getElementById('how-it-works');
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        steps.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+        steps.focus({ preventScroll: true });
+    }
+
     paint(html) {
         this.app.innerHTML = html;
         applyLang(getLang());
@@ -152,7 +165,6 @@ class MPBApp {
         this.paint(`
             <div class="onboarding container text-center" style="min-height: 60vh; display: flex; flex-direction: column; justify-content: center; padding: 40px 20px;">
                 <div class="animate-fade-in-up">
-                    <div style="font-size: 4rem; margin-bottom: 24px;">⚡</div>
                     <h1 class="mb-4"><span data-lang="es">Acceso VIP</span><span data-lang="en" hidden>VIP Access</span></h1>
                     <p class="text-secondary mb-12"><span data-lang="es">Deja tu correo para guardar tu Master Prompt y recibir novedades.</span><span data-lang="en" hidden>Leave your email to save your Master Prompt and get updates.</span></p>
                     
@@ -174,7 +186,7 @@ class MPBApp {
         document.getElementById('vip-submit').addEventListener('click', async () => {
             const email = emailInput.value.trim();
             if (!email || !email.includes('@')) {
-                errorDiv.textContent = 'Por favor ingresa un email válido';
+                errorDiv.textContent = getLang() === 'en' ? 'Enter a valid email' : 'Escribe un correo válido';
                 errorDiv.style.display = 'block';
                 this.juiceError(emailInput.closest('.flex') || emailInput);
                 return;
@@ -185,7 +197,7 @@ class MPBApp {
             const result = await saveLead(email, 'vip-access');
             
             // Store email locally for the session
-            storage.save({ vipEmail: email });
+            storage.save({ ...(storage.load() || {}), vipEmail: email });
             
             // Proceed to onboarding
             this.showOnboarding();
@@ -199,6 +211,7 @@ class MPBApp {
     }
 
     async signInWithProvider(provider) {
+        if (!supabase) return;
         const { error } = await supabase.auth.signInWithOAuth({
             provider,
             options: {
@@ -212,194 +225,121 @@ class MPBApp {
         this.currentView = 'landing';
         this.paint(`
             <div class="landing-page">
-                <div class="bg-grid"></div>
-                <div class="data-node node-1"></div>
-                <div class="data-node node-2"></div>
-                <div class="data-node node-3"></div>
-
-                <main class="landing-hero container">
-                    <p class="product-mark mb-4">⚡ MPB</p>
-                    <div class="animate-fade-in-up stagger-1">
-                        <span class="badge hero-pill mb-4">
-                            <span data-lang="es">Para quien ya usa IA</span>
-                            <span data-lang="en" hidden>For people already using AI</span>
-                        </span>
-                    </div>
-                    
-                    <h1 class="hero-title animate-fade-in-up stagger-2 mb-4">
-                        <span data-lang="es">No más chats vacíos. <br> Tu IA por fin <span class="text-gradient">te conoce.</span></span>
-                        <span data-lang="en" hidden>No more empty chats. <br> Your AI finally <span class="text-gradient">knows you.</span></span>
-                    </h1>
-                    
-                    <p class="hero-lead animate-fade-in-up stagger-3 mb-10">
-                        <span data-lang="es">Contestas una sola vez unas preguntas sobre ti y te llevas tu Master Prompt: un texto que pegas en ChatGPT, Claude o Gemini para que ya sepa quién eres, qué haces y cómo te gusta que te respondan.</span>
-                        <span data-lang="en" hidden>Answer a few questions about yourself once and get your Master Prompt: a text you paste into ChatGPT, Claude or Gemini so it already knows who you are, what you do and how you like your answers.</span>
-                    </p>
-                    
-                    <div class="hero-cta-row animate-fade-in-up stagger-4 mb-8">
-                        <button class="btn btn-cta btn-lg jz-antic" id="start-btn" type="button" data-jz="jz-tap" style="padding: 20px 24px; font-size: 1.25rem;">
-                            <span data-lang="es">Crear mi Master Prompt gratis</span>
-                            <span data-lang="en" hidden>Create my free Master Prompt</span>
+                <main class="mpb-hero container">
+                    <div class="mpb-hero__text">
+                        <h1>
+                            <span data-lang="es">No más chats vacíos. <br> Tu IA por fin <span class="text-gradient">te conoce.</span></span>
+                            <span data-lang="en" hidden>No more empty chats. <br> Your AI finally <span class="text-gradient">knows you.</span></span>
+                        </h1>
+                        <p class="mpb-lead">
+                            <span data-lang="es">Contestas una sola vez unas preguntas sobre ti y te llevas tu Master Prompt: un texto que pegas en ChatGPT, Claude o Gemini para que ya sepa quién eres, qué haces y cómo te gusta que te respondan.</span>
+                            <span data-lang="en" hidden>Answer a few questions about yourself once and get your Master Prompt: a text you paste into ChatGPT, Claude or Gemini so it already knows who you are, what you do and how you like your answers.</span>
+                        </p>
+                        <button class="btn btn-cta btn-lg jz-antic" id="start-btn" type="button" data-jz="jz-tap">
+                            <span data-lang="es">Crear el mío gratis</span><span data-lang="en" hidden>Create mine for free</span>
                         </button>
+                        <p class="mpb-note"><span data-lang="es">Para quien ya usa IA. Sin tarjeta de crédito.</span><span data-lang="en" hidden>For people already using AI. No credit card required.</span></p>
                     </div>
 
-                    <div class="hero-stage">
-                        <figure class="hero-moki">
-                            <button type="button" class="jz-moki" data-jz-moki>
-                                <img
-                                    src="/brand/0.3/moki-parche-derecho-160.webp"
-                                    srcset="/brand/0.3/moki-parche-derecho-80.webp 80w, /brand/0.3/moki-parche-derecho-160.webp 160w"
-                                    sizes="(max-width: 799px) 80px, 160px"
-                                    width="160"
-                                    height="171"
-                                    alt="Moki, astronauta de cartón naranja con parche en la oreja derecha"
-                                    data-alt-es="Moki, astronauta de cartón naranja con parche en la oreja derecha"
-                                    data-alt-en="Moki, orange cardboard astronaut with a patch on the right ear"
-                                    decoding="async">
-                            </button>
-                        </figure>
-                        <div class="card hero-code jz-host animate-fade-in-up stagger-5">
-                            <div style="display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--brand-border, #8A7E70); padding-bottom: 12px;">
-                                <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--brand-border, #8A7E70);"></div>
-                                <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--brand-accent, #FF6B35);"></div>
-                                <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--brand-text-muted, #B7B3AD);"></div>
-                                <span style="margin-left: 10px; font-size: 0.75rem; color: var(--color-text-tertiary); font-family: var(--brand-font-body, Inter, sans-serif);"><span data-lang="es">mi_master_prompt.md · ejemplo</span><span data-lang="en" hidden>my_master_prompt.md · example</span></span>
-                            </div>
-                            <div style="font-family: var(--brand-font-body, Inter, sans-serif); font-size: 0.9rem; line-height: 1.8;">
-                                <span style="color: var(--color-accent-primary);"><span data-lang="es"># Quién soy</span><span data-lang="en" hidden># Who I am</span></span><br>
-                                <span style="color: var(--color-text-secondary);"><span data-lang="es">Coordino eventos. Todo el día trato con clientes y proveedores.</span><span data-lang="en" hidden>I run events. I deal with clients and vendors all day.</span></span><br>
-                                <span style="color: var(--color-accent-primary);"><span data-lang="es"># Cómo quiero que me respondas</span><span data-lang="en" hidden># How I want you to answer</span></span><br>
-                                <span style="color: var(--color-text-secondary);"><span data-lang="es">Corto, de tú y sin rodeos. Primero la respuesta, luego el porqué.</span><span data-lang="en" hidden>Short and friendly. The answer first, then the reason.</span></span><br>
-                                <span style="color: var(--color-accent-primary);"><span data-lang="es"># Mis reglas</span><span data-lang="en" hidden># My rules</span></span><br>
-                                <span style="color: var(--color-text-secondary);"><span data-lang="es">Siempre: ponme los pendientes en una lista con fecha.</span><span data-lang="en" hidden>Always: put my to-dos in a list with dates.</span></span><br>
-                                <span style="color: var(--color-text-secondary);"><span data-lang="es">Nunca: inventes precios. Si te falta un dato, pregúntame.</span><span data-lang="en" hidden>Never: make up prices. If something is missing, ask me.</span></span>
-                            </div>
-                            <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 60px; background: linear-gradient(transparent, #0A0A0A); border-radius: 0 0 20px 20px;"></div>
+                    <div class="mpb-hoja">
+                        <p class="mpb-hoja__archivo"><span data-lang="es">mi_master_prompt.md (ejemplo)</span><span data-lang="en" hidden>my_master_prompt.md (example)</span></p>
+                        <p class="mpb-hoja__t"><span data-lang="es">Quién soy</span><span data-lang="en" hidden>Who I am</span></p>
+                        <p><span data-lang="es">Coordino eventos. Todo el día trato con clientes y proveedores.</span><span data-lang="en" hidden>I run events. I deal with clients and vendors all day.</span></p>
+                        <p class="mpb-hoja__t"><span data-lang="es">Cómo quiero que me respondas</span><span data-lang="en" hidden>How I want you to answer</span></p>
+                        <p><span data-lang="es">Corto, de tú y sin rodeos. Primero la respuesta, luego el porqué.</span><span data-lang="en" hidden>Short and friendly. The answer first, then the reason.</span></p>
+                        <div class="mpb-hoja__fin">
+                            <p class="mpb-hoja__t"><span data-lang="es">Mis reglas</span><span data-lang="en" hidden>My rules</span></p>
+                            <p><span data-lang="es">Siempre: ponme los pendientes en una lista con fecha.</span><span data-lang="en" hidden>Always: put my to-dos in a list with dates.</span></p>
+                            <p><span data-lang="es">Nunca: inventes precios. Si te falta un dato, pregúntame.</span><span data-lang="en" hidden>Never: make up prices. If something is missing, ask me.</span></p>
                         </div>
+                        <button type="button" class="jz-moki mpb-hoja__moki" data-jz-moki>
+                            <img
+                                src="/brand/0.3/moki-parche-derecho-160.webp"
+                                width="160"
+                                height="171"
+                                alt="Moki, astronauta de cartón naranja con parche en la oreja derecha"
+                                data-alt-es="Moki, astronauta de cartón naranja con parche en la oreja derecha"
+                                data-alt-en="Moki, orange cardboard astronaut with a patch on the right ear"
+                                decoding="async">
+                        </button>
                     </div>
                 </main>
 
-                <!-- Why/When: THE PAIN -->
-                <section id="how-it-works" class="container" style="padding: 80px 20px; position: relative; z-index: 5;">
-                    <div class="text-center mb-16">
-                        <h2 style="font-size: 2.5rem; margin-bottom: 20px;"><span data-lang="es">¿Por qué sigues presentándote?</span><span data-lang="en" hidden>Why do you keep introducing yourself?</span></h2>
-                        <p style="color: var(--color-text-secondary); font-size: 1.2rem; max-width: 600px; margin: 0 auto;"><span data-lang="es">La IA tiene amnesia selectiva. Y eso te está drenando la energía.</span><span data-lang="en" hidden>AI has selective amnesia. And that is draining your energy.</span></p>
+                <section class="mpb-sec container">
+                    <div class="mpb-sec__head">
+                        <h2><span data-lang="es">¿Por qué sigues presentándote?</span><span data-lang="en" hidden>Why do you keep introducing yourself?</span></h2>
+                        <p><span data-lang="es">Cada chat nuevo es un desconocido: no sabe qué herramientas usas, cómo hablas ni qué esperas de un buen trabajo.</span><span data-lang="en" hidden>Every new chat is a stranger: it does not know which tools you use, how you speak or what good work means to you.</span></p>
                     </div>
-
-                    <div class="flex split-layout items-center gap-12" style="background: var(--brand-surface, #161616); border: 1px solid var(--brand-border, #8A7E70); border-radius: 18px; padding: 40px;">
-                        <div class="animate-slide-in-left" style="flex: 1; min-width: 0;">
-                            <h3 class="mb-4" style="font-size: 2rem; font-weight: 700; color: var(--brand-accent, #FF6B35);"><span data-lang="es">La Frustración del Eterno Extraño</span><span data-lang="en" hidden>The frustration of the eternal stranger</span></h3>
-                            <p class="mb-6" style="font-size: 1.15rem; line-height: 1.7;"><span data-lang="es">Cada nuevo chat es una página en blanco. Un desconocido que no sabe qué herramientas usas, cómo hablas ni cuáles son tus estándares de calidad.</span><span data-lang="en" hidden>Every new chat is a blank page. A stranger who does not know which tools you use, how you speak or what your quality standards are.</span></p>
-                            
-                            <div class="flex flex-col gap-4">
-                                <div style="display: flex; gap: 16px; align-items: flex-start; background: var(--brand-background, #0A0A0A); border: 1px solid var(--brand-border, #8A7E70); padding: 16px; border-radius: 12px;">
-                                    <span style="color: var(--brand-accent, #FF6B35); font-size: 1.2rem; font-weight: bold;">✗</span>
-                                    <div>
-                                        <h5 style="color: var(--color-text-primary);"><span data-lang="es">Pérdida de Tiempo (When)</span><span data-lang="en" hidden>Time lost (When)</span></h5>
-                                        <p style="font-size: 0.95rem; opacity: 0.85;"><span data-lang="es">15 minutos explicando tu contexto en cada sesión diaria.</span><span data-lang="en" hidden>15 minutes explaining your context in every daily session.</span></p>
-                                    </div>
-                                </div>
-                                <div style="display: flex; gap: 16px; align-items: flex-start; background: var(--brand-background, #0A0A0A); border: 1px solid var(--brand-border, #8A7E70); padding: 16px; border-radius: 12px;">
-                                    <span style="color: var(--brand-accent, #FF6B35); font-size: 1.2rem; font-weight: bold;">✗</span>
-                                    <div>
-                                        <h5 style="color: var(--color-text-primary);"><span data-lang="es">Resultados Genéricos (Why)</span><span data-lang="en" hidden>Generic results (Why)</span></h5>
-                                        <p style="font-size: 0.95rem; opacity: 0.85;"><span data-lang="es">Recibes respuestas de "manual" que no sirven para tu realidad.</span><span data-lang="en" hidden>You get textbook answers that do not fit your reality.</span></p>
-                                    </div>
-                                </div>
-                            </div>
+                    <div class="mpb-chats">
+                        <div class="mpb-chat">
+                            <h3><span data-lang="es">Sin Master Prompt</span><span data-lang="en" hidden>Without a Master Prompt</span></h3>
+                            <p class="mpb-msg mpb-msg--tu"><b><span data-lang="es">Tú:</span><span data-lang="en" hidden>You:</span></b> <span data-lang="es">Avísale a un cliente que la entrega se atrasa dos días.</span><span data-lang="en" hidden>Tell a client the delivery is two days late.</span></p>
+                            <p class="mpb-msg"><b><span data-lang="es">IA:</span><span data-lang="en" hidden>AI:</span></b> <span data-lang="es">Estimado cliente: por medio de la presente le informamos...</span><span data-lang="en" hidden>Dear valued customer, we regret to inform you...</span></p>
+                            <p class="mpb-msg mpb-msg--tu"><b><span data-lang="es">Tú:</span><span data-lang="en" hidden>You:</span></b> <span data-lang="es">No, a mis clientes les hablo de tú y les escribo corto...</span><span data-lang="en" hidden>No, I keep it short and casual with my clients...</span></p>
+                            <p class="mpb-chat__fin"><span data-lang="es">Y otra vez a explicarle, en cada chat nuevo.</span><span data-lang="en" hidden>And you explain it again in every new chat.</span></p>
                         </div>
-                        <div class="card animate-slide-in-right" style="flex: 1; min-width: 0; background: var(--brand-background, #0A0A0A); padding: 32px;">
-                            <div style="font-family: var(--brand-font-body, Inter, sans-serif); font-size: 0.9rem;">
-                                <div class="mb-4" style="color: var(--color-text-tertiary); border-bottom: 1px solid var(--brand-border, #8A7E70); padding-bottom: 8px;"><span data-lang="es">Ejemplo sin Master Prompt</span><span data-lang="en" hidden>Example without a Master Prompt</span></div>
-                                <div class="mb-2" style="color: var(--color-accent-primary);"><span data-lang="es">Tú: Avísale a un cliente que la entrega se atrasa dos días.</span><span data-lang="en" hidden>You: Tell a client the delivery is two days late.</span></div>
-                                <div class="mb-4" style="opacity: 0.85;"><span data-lang="es">IA: Estimado cliente: por medio de la presente le informamos...</span><span data-lang="en" hidden>AI: Dear valued customer, we regret to inform you...</span></div>
-                                <div class="mb-2" style="color: var(--color-accent-primary);"><span data-lang="es">Tú: No, a mis clientes les hablo de tú y les escribo corto...</span><span data-lang="en" hidden>You: No, I keep it short and casual with my clients...</span></div>
-                                <div style="color: var(--brand-accent, #FF6B35); font-weight: 700;"><span data-lang="es">Y otra vez a explicarle, en cada chat nuevo.</span><span data-lang="en" hidden>And you explain it again in every new chat.</span></div>
-                            </div>
+                        <div class="mpb-chat mpb-chat--con">
+                            <h3><span data-lang="es">Con tu Master Prompt</span><span data-lang="en" hidden>With your Master Prompt</span></h3>
+                            <p class="mpb-msg mpb-msg--tu"><b><span data-lang="es">Tú:</span><span data-lang="en" hidden>You:</span></b> <span data-lang="es">Avísale a un cliente que la entrega se atrasa dos días.</span><span data-lang="en" hidden>Tell a client the delivery is two days late.</span></p>
+                            <p class="mpb-msg"><b><span data-lang="es">IA:</span><span data-lang="en" hidden>AI:</span></b> <span data-lang="es">Hola, tu entrega se atrasa dos días. Te escribo en cuanto salga.</span><span data-lang="en" hidden>Hi! Your delivery is running two days late. I will write as soon as it ships.</span></p>
+                            <p class="mpb-msg"><b><span data-lang="es">IA:</span><span data-lang="en" hidden>AI:</span></b> <span data-lang="es">¿Le pongo la fecha nueva? Pásamela, no la tengo.</span><span data-lang="en" hidden>Want the new date in there? Send it to me, I do not have it.</span></p>
+                            <p class="mpb-chat__fin"><span data-lang="es">Ya sabía cómo les hablas y que no debe inventar.</span><span data-lang="en" hidden>It already knew how you talk to them and not to make things up.</span></p>
                         </div>
                     </div>
                 </section>
 
-                <!-- How: PROCESS -->
-                <section class="container" style="padding: 80px 20px;">
-                    <div class="text-center mb-16">
-                        <h2 style="font-size: 2.5rem; margin-bottom: 20px;"><span data-lang="es">Tu Master Prompt en 3 pasos</span><span data-lang="en" hidden>Your Master Prompt in 3 steps</span></h2>
-                        <p style="color: var(--color-text-secondary); font-size: 1.2rem;"><span data-lang="es">Contestas, pones tus reglas y lo copias.</span><span data-lang="en" hidden>You answer, set your rules and copy it.</span></p>
+                <section id="how-it-works" class="mpb-sec mpb-sec--dos container" tabindex="-1">
+                    <div class="mpb-sec__head">
+                        <h2><span data-lang="es">Tu Master Prompt en 3 pasos</span><span data-lang="en" hidden>Your Master Prompt in 3 steps</span></h2>
+                        <p><span data-lang="es">Contestas, pones tus reglas y lo copias.</span><span data-lang="en" hidden>You answer, set your rules and copy it.</span></p>
                     </div>
-
-                    <div class="features-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px;">
-                        <div class="card animate-fade-in-up stagger-1" style="padding: 40px; border-radius: 24px;">
-                            <div style="font-size: 0.8rem; color: var(--color-accent-primary); font-weight: 700; margin-bottom: 16px;"><span data-lang="es">Paso 1</span><span data-lang="en" hidden>Step 1</span></div>
-                            <h4 style="font-size: 1.5rem; margin-bottom: 12px;"><span data-lang="es">Cuentas quién eres</span><span data-lang="en" hidden>Say who you are</span></h4>
-                            <p style="color: var(--color-text-secondary); line-height: 1.6;"><span data-lang="es">Tu puesto, tu industria, las herramientas que usas y tus manías al trabajar.</span><span data-lang="en" hidden>Your role, your industry, the tools you use and your quirks at work.</span></p>
-                        </div>
-                        <div class="card animate-fade-in-up stagger-2" style="padding: 40px; border-radius: 24px;">
-                            <div style="font-size: 0.8rem; color: var(--color-accent-primary); font-weight: 700; margin-bottom: 16px;"><span data-lang="es">Paso 2</span><span data-lang="en" hidden>Step 2</span></div>
-                            <h4 style="font-size: 1.5rem; margin-bottom: 12px;"><span data-lang="es">Pones tus reglas</span><span data-lang="en" hidden>Set your rules</span></h4>
-                            <p style="color: var(--color-text-secondary); line-height: 1.6;"><span data-lang="es">Qué quieres que haga siempre y qué no quieres que haga nunca.</span><span data-lang="en" hidden>What it should always do and what it should never do.</span></p>
-                        </div>
-                        <div class="card animate-fade-in-up stagger-3" style="padding: 40px; border-radius: 24px;">
-                            <div style="font-size: 0.8rem; color: var(--color-accent-primary); font-weight: 700; margin-bottom: 16px;"><span data-lang="es">Paso 3</span><span data-lang="en" hidden>Step 3</span></div>
-                            <h4 style="font-size: 1.5rem; margin-bottom: 12px;"><span data-lang="es">Lo copias y lo pegas</span><span data-lang="en" hidden>Copy and paste it</span></h4>
-                            <p style="color: var(--color-text-secondary); line-height: 1.6;"><span data-lang="es">Va en las instrucciones personalizadas de tu IA. Cuando algo cambie, lo editas y lo vuelves a pegar.</span><span data-lang="en" hidden>It goes in the custom instructions of your AI. When something changes, edit it and paste it again.</span></p>
-                        </div>
-                    </div>
+                    <ol class="mpb-lista">
+                        <li>
+                            <h3><span data-lang="es">1. Cuentas quién eres</span><span data-lang="en" hidden>1. Say who you are</span></h3>
+                            <p><span data-lang="es">Tu puesto, tu industria, las herramientas que usas y tus manías al trabajar.</span><span data-lang="en" hidden>Your role, your industry, the tools you use and your quirks at work.</span></p>
+                        </li>
+                        <li>
+                            <h3><span data-lang="es">2. Pones tus reglas</span><span data-lang="en" hidden>2. Set your rules</span></h3>
+                            <p><span data-lang="es">Qué quieres que haga siempre y qué no quieres que haga nunca.</span><span data-lang="en" hidden>What it should always do and what it should never do.</span></p>
+                        </li>
+                        <li>
+                            <h3><span data-lang="es">3. Lo copias y lo pegas</span><span data-lang="en" hidden>3. Copy and paste it</span></h3>
+                            <p><span data-lang="es">Va en las instrucciones personalizadas de tu IA. Cuando algo cambie, lo editas y lo vuelves a pegar.</span><span data-lang="en" hidden>It goes in the custom instructions of your AI. When something changes, edit it and paste it again.</span></p>
+                        </li>
+                    </ol>
                 </section>
 
-                <!-- Who: SEGMENTS -->
-                <section class="container" style="padding: 60px 20px; text-align: center;">
-                    <div style="background: var(--brand-surface, #161616); border: 1px solid var(--brand-border, #8A7E70); border-radius: 18px; padding: 60px 20px; text-align: center;">
-                        <h2 style="font-size: 2rem; margin-bottom: 40px;"><span data-lang="es">¿Para quién es este estándar?</span><span data-lang="en" hidden>Who is this standard for?</span></h2>
-                        <div class="flex justify-center gap-10 flex-wrap">
-                            <div style="width: 200px; max-width: 100%;">
-                                <div style="font-size: 2.5rem; margin-bottom: 16px;">💼</div>
-                                <h5 style="margin-bottom: 8px;">Founders</h5>
-                                <p style="font-size: 0.85rem; opacity: 0.85;"><span data-lang="es">Estrategias alineadas a su visión de negocio.</span><span data-lang="en" hidden>Strategies aligned with their business vision.</span></p>
-                            </div>
-                            <div style="width: 200px; max-width: 100%;">
-                                <div style="font-size: 2.5rem; margin-bottom: 16px;">💻</div>
-                                <h5 style="margin-bottom: 8px;">Developers</h5>
-                                <p style="font-size: 0.85rem; opacity: 0.85;"><span data-lang="es">Código que sigue su arquitectura exacta.</span><span data-lang="en" hidden>Code that follows their exact architecture.</span></p>
-                            </div>
-                            <div style="width: 200px; max-width: 100%;">
-                                <div style="font-size: 2.5rem; margin-bottom: 16px;">🖋️</div>
-                                <h5 style="margin-bottom: 8px;">Content Leads</h5>
-                                <p style="font-size: 0.85rem; opacity: 0.85;"><span data-lang="es">Tono de voz consistente en cada frase.</span><span data-lang="en" hidden>A consistent voice in every sentence.</span></p>
-                            </div>
-                        </div>
+                <section class="mpb-sec mpb-sec--dos container">
+                    <div class="mpb-sec__head">
+                        <h2><span data-lang="es">Te sirve si...</span><span data-lang="en" hidden>It helps if...</span></h2>
+                        <p><span data-lang="es">Lo pegas en la IA que ya usas: ChatGPT, Claude, Gemini, Cursor o Perplexity.</span><span data-lang="en" hidden>Paste it into the AI you already use: ChatGPT, Claude, Gemini, Cursor or Perplexity.</span></p>
                     </div>
+                    <ul class="mpb-lista">
+                        <li>
+                            <h3><span data-lang="es">Tratas con clientes todo el día</span><span data-lang="en" hidden>You talk to clients all day</span></h3>
+                            <p><span data-lang="es">Escribe como tú les hablas, sin sonar a machote.</span><span data-lang="en" hidden>It writes the way you talk to them, not like a form letter.</span></p>
+                        </li>
+                        <li>
+                            <h3><span data-lang="es">Diriges un negocio</span><span data-lang="en" hidden>You run a business</span></h3>
+                            <p><span data-lang="es">Sus propuestas parten de tu visión y de tu equipo.</span><span data-lang="en" hidden>Its suggestions start from your vision and your team.</span></p>
+                        </li>
+                        <li>
+                            <h3><span data-lang="es">Programas</span><span data-lang="en" hidden>You write code</span></h3>
+                            <p><span data-lang="es">Respeta tu arquitectura y las herramientas que ya usas.</span><span data-lang="en" hidden>It respects your architecture and the tools you already use.</span></p>
+                        </li>
+                        <li>
+                            <h3><span data-lang="es">Haces contenido</span><span data-lang="en" hidden>You make content</span></h3>
+                            <p><span data-lang="es">Mantiene el mismo tono de un texto a otro.</span><span data-lang="en" hidden>It keeps the same tone from one piece to the next.</span></p>
+                        </li>
+                    </ul>
                 </section>
 
-                <!-- Where: INTEGRATION -->
-                <section class="container text-center" style="padding: 80px 20px;">
-                    <p style="font-size: 0.9rem; letter-spacing: 2px; opacity: 0.85; margin-bottom: 40px; text-transform: uppercase; font-weight: 700;"><span data-lang="es">Funciona con todas las AIs</span><span data-lang="en" hidden>Works with every AI</span></p>
-                    <div class="flex justify-center gap-6 flex-wrap">
-                        <div class="glass-chip animate-fade-in-up stagger-1">
-                            <span class="chip-icon">✨</span> GPT-4o
-                        </div>
-                        <div class="glass-chip animate-fade-in-up stagger-2">
-                            <span class="chip-icon">🧠</span> Claude 3.5
-                        </div>
-                        <div class="glass-chip animate-fade-in-up stagger-3">
-                            <span class="chip-icon">⚡</span> Gemini 1.5
-                        </div>
-                        <div class="glass-chip animate-fade-in-up stagger-4">
-                            <span class="chip-icon">🚀</span> Cursor AI
-                        </div>
-                        <div class="glass-chip animate-fade-in-up stagger-5">
-                            <span class="chip-icon">🔍</span> Perplexity
-                        </div>
-                    </div>
-                </section>
-
-                <!-- CTA Final -->
-                <section class="container text-center" style="padding: 100px 20px;">
-                    <h2 style="font-size: 2.8rem; margin-bottom: 24px; font-weight: 700;"><span data-lang="es">Toma el control de tu <br> relación con la IA.</span><span data-lang="en" hidden>Take control of your <br> relationship with AI.</span></h2>
-                    <p style="color: var(--color-text-secondary); font-size: 1.25rem; max-width: 600px; margin: 0 auto 40px;"><span data-lang="es">Contéstalo una vez y deja de empezar de cero en cada chat.</span><span data-lang="en" hidden>Answer once and stop starting from zero in every chat.</span></p>
-                    <button class="btn btn-cta btn-lg jz-antic" id="start-btn-2" type="button" data-jz="jz-tap" style="padding: 24px 60px; font-size: 1.4rem; border-radius: 20px;">
-                        <span data-lang="es">Comenzar Gratis</span><span data-lang="en" hidden>Start for free</span>
+                <section class="mpb-cierre container">
+                    <h2><span data-lang="es">Contéstalo una vez y deja de empezar de cero</span><span data-lang="en" hidden>Answer once and stop starting from zero</span></h2>
+                    <button class="btn btn-cta btn-lg jz-antic" id="start-btn-2" type="button" data-jz="jz-tap">
+                        <span data-lang="es">Crear el mío gratis</span><span data-lang="en" hidden>Create mine for free</span>
                     </button>
-                    <p style="margin-top: 24px; font-size: 0.85rem; opacity: 0.85;"><span data-lang="es">No requiere tarjeta de crédito • 100% Privado</span><span data-lang="en" hidden>No credit card required • 100% Private</span></p>
+                    <p class="mpb-note"><span data-lang="es">Lo que contestas se guarda en este navegador.</span><span data-lang="en" hidden>Your answers are saved in this browser.</span></p>
                 </section>
             </div>
         `);
@@ -412,13 +352,12 @@ class MPBApp {
         this.paint(`
             <div class="welcome-back container text-center" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 40px 20px;">
                 <div class="animate-fade-in-up">
-                    <div class="emoji-icon" style="font-size: 4rem;">👋</div>
                     <h1 class="mb-4"><span data-lang="es">¡Hola de nuevo, ${data.name}!</span><span data-lang="en" hidden>Welcome back, ${data.name}!</span></h1>
                     <p class="text-secondary mb-8"><span data-lang="es">Encontré tu Master Prompt guardado. ¿Qué quieres hacer?</span><span data-lang="en" hidden>I found your saved Master Prompt. What do you want to do?</span></p>
 
                     <div class="flex justify-center gap-4 flex-wrap">
                         <button class="btn btn-primary btn-lg" id="continue-btn">
-                            <span data-lang="es">✏️ Continuar editando</span><span data-lang="en" hidden>✏️ Keep editing</span>
+                            <span data-lang="es">Continuar editando</span><span data-lang="en" hidden>Keep editing</span>
                         </button>
                         <button class="btn btn-secondary btn-lg" id="new-btn">
                             <span data-lang="es">🆕 Empezar de nuevo</span><span data-lang="en" hidden>🆕 Start over</span>
@@ -426,7 +365,7 @@ class MPBApp {
                     </div>
 
                     <div class="card mt-8" style="max-width: 600px; margin: 32px auto 0; text-align: left;">
-                        <h5 class="mb-4"><span data-lang="es">📄 Tu último prompt guardado:</span><span data-lang="en" hidden>📄 Your last saved prompt:</span></h5>
+                        <h5 class="mb-4"><span data-lang="es">Tu último prompt guardado:</span><span data-lang="en" hidden>Your last saved prompt:</span></h5>
                         <div class="preview-content" style="max-height: 200px; overflow-y: auto;">
                             ${generateMasterPrompt(data).substring(0, 500)}...
                         </div>
@@ -454,28 +393,24 @@ class MPBApp {
                 <div class="onboarding-options" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto;">
                     
                     <div class="card card-clickable animate-fade-in-up stagger-1" id="opt-scratch">
-                        <div class="emoji-icon">🆕</div>
                         <h4 class="mb-2"><span data-lang="es">Empezar de cero</span><span data-lang="en" hidden>Start from scratch</span></h4>
                         <p class="text-secondary"><span data-lang="es">Wizard guiado paso a paso con ejemplos para elegir. Ideal si nunca has creado un Master Prompt.</span><span data-lang="en" hidden>A step-by-step wizard with examples. Best if you have never created a Master Prompt.</span></p>
                         <span class="badge mt-4"><span data-lang="es">Recomendado para nuevos</span><span data-lang="en" hidden>Recommended for newcomers</span></span>
                     </div>
                     
                     <div class="card card-clickable animate-fade-in-up stagger-2" id="opt-import">
-                        <div class="emoji-icon">📄</div>
                         <h4 class="mb-2"><span data-lang="es">Importar mi Master Prompt</span><span data-lang="en" hidden>Import my Master Prompt</span></h4>
                         <p class="text-secondary"><span data-lang="es">¿Ya tienes un prompt? Pégalo aquí y lo parseamos para que puedas editarlo y mejorarlo.</span><span data-lang="en" hidden>Already have a prompt? Paste it here and we parse it so you can edit and improve it.</span></p>
                         <span class="badge mt-4"><span data-lang="es">Para usuarios existentes</span><span data-lang="en" hidden>For existing users</span></span>
                     </div>
                     
                     <div class="card card-clickable animate-fade-in-up stagger-3" id="opt-memories">
-                        <div class="emoji-icon">🧠</div>
                         <h4 class="mb-2"><span data-lang="es">Importar de ChatGPT</span><span data-lang="en" hidden>Import from ChatGPT</span></h4>
                         <p class="text-secondary"><span data-lang="es">Pega tus memorias de ChatGPT y extraemos automáticamente tu información.</span><span data-lang="en" hidden>Paste your ChatGPT memories and we extract your info automatically.</span></p>
                         <span class="badge mt-4"><span data-lang="es">¡ChatGPT ya te conoce!</span><span data-lang="en" hidden>ChatGPT already knows you!</span></span>
                     </div>
                     
                     <div class="card card-clickable animate-fade-in-up stagger-4" id="opt-linkedin">
-                        <div class="emoji-icon">🔗</div>
                         <h4 class="mb-2"><span data-lang="es">Importar de LinkedIn</span><span data-lang="en" hidden>Import from LinkedIn</span></h4>
                         <p class="text-secondary"><span data-lang="es">Conecta tu perfil de LinkedIn para pre-llenar tu información profesional.</span><span data-lang="en" hidden>Connect your LinkedIn profile to pre-fill your professional info.</span></p>
                         <span class="badge mt-4"><span data-lang="es">Próximamente</span><span data-lang="en" hidden>Coming soon</span></span>
@@ -500,7 +435,7 @@ class MPBApp {
         this.paint(`
             <div class="import-prompt container" style = "max-width: 800px; min-height: 100vh; padding: 60px 20px;" >
                 <div class="text-center mb-8 animate-fade-in-up">
-                    <h1 class="mb-4"><span data-lang="es">📄 Importar tu Master Prompt</span><span data-lang="en" hidden>📄 Import your Master Prompt</span></h1>
+                    <h1 class="mb-4"><span data-lang="es">Importar tu Master Prompt</span><span data-lang="en" hidden>Import your Master Prompt</span></h1>
                     <p class="text-secondary"><span data-lang="es">Pega tu Master Prompt existente y lo analizaremos para pre-llenar el wizard.</span><span data-lang="en" hidden>Paste your existing Master Prompt and we will parse it to pre-fill the wizard.</span></p>
                 </div>
                 
@@ -509,7 +444,7 @@ class MPBApp {
                     
                     <div class="flex gap-4 justify-center mt-6">
                         <button class="btn btn-secondary" id="back-onboarding"><span data-lang="es">← Volver</span><span data-lang="en" hidden>← Back</span></button>
-                        <button class="btn btn-primary" id="analyze-prompt"><span data-lang="es">🔍 Analizar y continuar</span><span data-lang="en" hidden>🔍 Analyze and continue</span></button>
+                        <button class="btn btn-primary" id="analyze-prompt"><span data-lang="es">Analizar y continuar</span><span data-lang="en" hidden>Analyze and continue</span></button>
                     </div>
                 </div>
             </div >
@@ -531,12 +466,12 @@ class MPBApp {
         this.paint(`
             <div class="import-memories container" style = "max-width: 800px; min-height: 100vh; padding: 60px 20px;" >
                 <div class="text-center mb-8 animate-fade-in-up">
-                    <h1 class="mb-4"><span data-lang="es">🧠 Importar Memorias de ChatGPT</span><span data-lang="en" hidden>🧠 Import ChatGPT Memories</span></h1>
+                    <h1 class="mb-4"><span data-lang="es">Importar Memorias de ChatGPT</span><span data-lang="en" hidden>Import ChatGPT Memories</span></h1>
                     <p class="text-secondary"><span data-lang="es">ChatGPT ha aprendido sobre ti en cientos de conversaciones. ¡Usemos esa información!</span><span data-lang="en" hidden>ChatGPT has learned about you across hundreds of chats. Let's use that.</span></p>
                 </div>
                 
                 <div class="card animate-fade-in-up mb-6">
-                    <h4 class="mb-4"><span data-lang="es">📋 Cómo obtener tus memorias:</span><span data-lang="en" hidden>📋 How to get your memories:</span></h4>
+                    <h4 class="mb-4"><span data-lang="es">Cómo obtener tus memorias:</span><span data-lang="en" hidden>How to get your memories:</span></h4>
                     <ol style="line-height: 2; color: var(--color-text-secondary);">
                         <li><span data-lang="es">Abre ChatGPT → Settings → Personalization</span><span data-lang="en" hidden>Open ChatGPT → Settings → Personalization</span></li>
                         <li><span data-lang="es">Click en "Manage Memory"</span><span data-lang="en" hidden>Click "Manage Memory"</span></li>
@@ -550,7 +485,7 @@ class MPBApp {
                     
                     <div class="flex gap-4 justify-center mt-6">
                         <button class="btn btn-secondary" id="back-onboarding"><span data-lang="es">← Volver</span><span data-lang="en" hidden>← Back</span></button>
-                        <button class="btn btn-primary" id="analyze-memories"><span data-lang="es">🔍 Analizar memorias</span><span data-lang="en" hidden>🔍 Analyze memories</span></button>
+                        <button class="btn btn-primary" id="analyze-memories"><span data-lang="es">Analizar memorias</span><span data-lang="en" hidden>Analyze memories</span></button>
                     </div>
                 </div>
             </div >
@@ -654,7 +589,6 @@ class MPBApp {
         this.paint(`
             <div class="coming-soon container text-center" style = "min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 40px 20px;" >
                 <div class="animate-scale-in">
-                    <div class="emoji-icon" style="font-size: 4rem;">🚧</div>
                     <h1 class="mb-4"><span data-lang="es">Importar desde ${feature}</span><span data-lang="en" hidden>Import from ${feature}</span></h1>
                     <p class="text-secondary mb-8"><span data-lang="es">Esta función estará disponible próximamente.</span><span data-lang="en" hidden>This feature will be available soon.</span></p>
                     <button class="btn btn-primary" id="back-onboarding"><span data-lang="es">← Elegir otra opción</span><span data-lang="en" hidden>← Pick another option</span></button>
@@ -678,32 +612,32 @@ class MPBApp {
                         <span data-lang="en" hidden>A <strong>Master Prompt</strong> is a document with everything an AI needs to know about you to give you the best answers.</span>
                     </p>
                     
-                    <h3 class="mb-4"><span data-lang="es">🤔 El problema</span><span data-lang="en" hidden>🤔 The problem</span></h3>
+                    <h3 class="mb-4"><span data-lang="es">El problema</span><span data-lang="en" hidden>The problem</span></h3>
                     <p class="mb-6">
                         <span data-lang="es">Cada vez que abres un chat nuevo con ChatGPT, Claude u otro AI, tienes que explicar desde cero quién eres, qué haces, cómo te gusta recibir respuestas, etc. Es tedioso y pierdes tiempo valioso.</span>
                         <span data-lang="en" hidden>Every time you open a new chat with ChatGPT, Claude or another AI, you have to explain from scratch who you are, what you do, and how you like answers. It is tedious and you lose valuable time.</span>
                     </p>
                     
-                    <h3 class="mb-4"><span data-lang="es">💡 La solución</span><span data-lang="en" hidden>💡 The solution</span></h3>
+                    <h3 class="mb-4"><span data-lang="es">La solución</span><span data-lang="en" hidden>The solution</span></h3>
                     <p class="mb-6">
                         <span data-lang="es">Un Master Prompt es como tu "manual de usuario personal". Lo pegas al inicio de cada conversación (o lo configuras en Custom Instructions) y el AI ya sabe exactamente cómo ayudarte.</span>
                         <span data-lang="en" hidden>A Master Prompt is your personal user manual. Paste it at the start of each chat (or set it in Custom Instructions) and the AI already knows how to help you.</span>
                     </p>
                     
-                    <h3 class="mb-4"><span data-lang="es">✨ ¿Qué incluye?</span><span data-lang="en" hidden>✨ What is included?</span></h3>
+                    <h3 class="mb-4"><span data-lang="es">¿Qué incluye?</span><span data-lang="en" hidden>What is included?</span></h3>
                     <ul class="mb-6" style="line-height: 2;">
-                        <li><span data-lang="es">👤 Quién eres (nombre, rol, empresa)</span><span data-lang="en" hidden>👤 Who you are (name, role, company)</span></li>
-                        <li><span data-lang="es">🎯 Tu contexto profesional</span><span data-lang="en" hidden>🎯 Your professional context</span></li>
-                        <li><span data-lang="es">🛠️ Las herramientas que usas</span><span data-lang="en" hidden>🛠️ The tools you use</span></li>
-                        <li><span data-lang="es">💬 Cómo te gusta recibir respuestas</span><span data-lang="en" hidden>💬 How you like to receive answers</span></li>
-                        <li><span data-lang="es">⚡ Reglas específicas (lo que siempre/nunca quieres)</span><span data-lang="en" hidden>⚡ Specific rules (what you always/never want)</span></li>
-                        <li><span data-lang="es">📁 Tus proyectos activos</span><span data-lang="en" hidden>📁 Your active projects</span></li>
+                        <li><span data-lang="es">Quién eres (nombre, rol, empresa)</span><span data-lang="en" hidden>Who you are (name, role, company)</span></li>
+                        <li><span data-lang="es">Tu contexto profesional</span><span data-lang="en" hidden>Your professional context</span></li>
+                        <li><span data-lang="es">Las herramientas que usas</span><span data-lang="en" hidden>The tools you use</span></li>
+                        <li><span data-lang="es">Cómo te gusta recibir respuestas</span><span data-lang="en" hidden>How you like to receive answers</span></li>
+                        <li><span data-lang="es">Reglas específicas (lo que siempre/nunca quieres)</span><span data-lang="en" hidden>Specific rules (what you always/never want)</span></li>
+                        <li><span data-lang="es">Tus proyectos activos</span><span data-lang="en" hidden>Your active projects</span></li>
                     </ul>
                     
                     <div class="card" style="background: var(--brand-accent, #FF6B35); border: none; padding: 30px;">
                         <h3 class="mb-4" style="color: var(--brand-ink, #22211F);"><span data-lang="es">¿Listo para crear el tuyo?</span><span data-lang="en" hidden>Ready to create yours?</span></h3>
                         <button class="btn btn-lg jz-antic" id="start-wizard" type="button" data-jz="jz-tap" style="background: var(--brand-background, #0A0A0A); color: var(--brand-text-on-dark, #FFFFFF);">
-                            <span data-lang="es">⚡ Crear mi Master Prompt</span><span data-lang="en" hidden>⚡ Create my Master Prompt</span>
+                            <span data-lang="es">Crear mi Master Prompt</span><span data-lang="en" hidden>Create my Master Prompt</span>
                         </button>
                     </div>
                 </article>
@@ -742,7 +676,6 @@ class MPBApp {
         this.paint(`
             <div class="export-page container" style = "max-width: 800px; min-height: 100vh; padding: 60px 20px;" >
                 <div class="text-center mb-12 animate-fade-in-up">
-                    <div class="emoji-icon" style="font-size: 4rem;">🎉</div>
                     <h1 class="mb-4"><span data-lang="es">¡Tu Master Prompt está listo!</span><span data-lang="en" hidden>Your Master Prompt is ready!</span></h1>
                     <p class="text-secondary"><span data-lang="es">Elige cómo quieres exportarlo</span><span data-lang="en" hidden>Choose how you want to export it</span></p>
                 </div>
@@ -750,7 +683,6 @@ class MPBApp {
                 <div class="export-options" style="display: grid; gap: 16px; margin-bottom: 40px;">
                     <div class="card card-clickable jz-host animate-fade-in-up stagger-1" id="export-copy" data-jz="jz-success">
                         <div class="flex items-center gap-4">
-                            <span style="font-size: 2rem;">📋</span>
                             <div>
                                 <h4><span data-lang="es">Copiar al clipboard</span><span data-lang="en" hidden>Copy to clipboard</span></h4>
                                 <p class="text-secondary mb-0"><span data-lang="es">Listo para pegar en cualquier AI</span><span data-lang="en" hidden>Ready to paste into any AI</span></p>
@@ -760,7 +692,6 @@ class MPBApp {
                     
                     <div class="card card-clickable animate-fade-in-up stagger-2" id="export-md">
                         <div class="flex items-center gap-4">
-                            <span style="font-size: 2rem;">📝</span>
                             <div>
                                 <h4><span data-lang="es">Descargar Markdown</span><span data-lang="en" hidden>Download Markdown</span></h4>
                                 <p class="text-secondary mb-0"><span data-lang="es">Archivo .md para GitHub, Notion, Obsidian</span><span data-lang="en" hidden>.md file for GitHub, Notion, Obsidian</span></p>
@@ -770,7 +701,6 @@ class MPBApp {
                     
                     <div class="card card-clickable animate-fade-in-up stagger-3" id="export-pdf">
                         <div class="flex items-center gap-4">
-                            <span style="font-size: 2rem;">📄</span>
                             <div>
                                 <h4><span data-lang="es">Exportar a PDF</span><span data-lang="en" hidden>Export to PDF</span></h4>
                                 <p class="text-secondary mb-0"><span data-lang="es">Con instrucciones de uso incluidas</span><span data-lang="en" hidden>With usage instructions included</span></p>
@@ -780,7 +710,6 @@ class MPBApp {
                     
                     <div class="card card-clickable animate-fade-in-up stagger-4" id="export-chatgpt">
                         <div class="flex items-center gap-4">
-                            <span style="font-size: 2rem;">🤖</span>
                             <div>
                                 <h4><span data-lang="es">Versión ChatGPT</span><span data-lang="en" hidden>ChatGPT version</span></h4>
                                 <p class="text-secondary mb-0"><span data-lang="es">Optimizado para Custom Instructions</span><span data-lang="en" hidden>Optimized for Custom Instructions</span></p>
@@ -790,7 +719,6 @@ class MPBApp {
                     
                     <div class="card card-clickable animate-fade-in-up stagger-5" id="export-github" style="border: 1px dashed var(--glass-border);">
                         <div class="flex items-center gap-4">
-                            <span style="font-size: 2rem;">🐙</span>
                             <div>
                                 <h4><span data-lang="es">Sincronizar con GitHub</span><span data-lang="en" hidden>Sync with GitHub</span></h4>
                                 <p class="text-secondary mb-0"><span data-lang="es">Versionado automático (próximamente)</span><span data-lang="en" hidden>Automatic versioning (coming soon)</span></p>
@@ -806,7 +734,7 @@ class MPBApp {
                 
                 <!--Toast -->
             <div id="toast" class="toast" style="display: none; position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: var(--brand-accent, #FF6B35); color: var(--brand-ink, #22211F); padding: 16px 24px; border-radius: 12px; font-weight: 600;">
-                <span data-lang="es">✓ Copiado al clipboard</span><span data-lang="en" hidden>✓ Copied to clipboard</span>
+                <span data-lang="es">Copiado al clipboard</span><span data-lang="en" hidden>Copied to clipboard</span>
             </div>
             </div >
         `);
@@ -816,12 +744,12 @@ class MPBApp {
             const copyCard = document.getElementById('export-copy');
             await exportFunctions.copyToClipboard(prompt);
             this.juiceCopy(copyCard);
-            this.showToast(getLang() === 'en' ? '✓ Copied to clipboard' : '✓ Copiado al clipboard');
+            this.showToast(getLang() === 'en' ? 'Copied to clipboard' : 'Copiado al clipboard');
         });
 
         document.getElementById('export-md').addEventListener('click', () => {
             exportFunctions.exportMarkdown(data);
-            this.showToast(getLang() === 'en' ? '✓ Downloading file...' : '✓ Descargando archivo...');
+            this.showToast(getLang() === 'en' ? 'Downloading file...' : 'Descargando archivo...');
         });
 
         document.getElementById('export-pdf').addEventListener('click', () => {
@@ -832,7 +760,7 @@ class MPBApp {
             const chatgptVersion = generateMasterPrompt(data);
             await exportFunctions.copyToClipboard(chatgptVersion);
             this.juiceCopy(document.getElementById('export-chatgpt'));
-            this.showToast(getLang() === 'en' ? '✓ ChatGPT version copied' : '✓ Versión ChatGPT copiada');
+            this.showToast(getLang() === 'en' ? 'ChatGPT version copied' : 'Versión ChatGPT copiada');
         });
 
         document.getElementById('export-github').addEventListener('click', () => {

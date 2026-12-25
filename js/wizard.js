@@ -45,44 +45,44 @@ function wizardChrome() {
                 { id: 'experto', label: 'Expert' }
             ],
             cats: {
-                frontend: '🌐 Frontend',
-                backend: '⚙️ Backend',
-                mobile: '📱 Mobile',
-                design: '🎨 Design',
-                productivity: '📋 Productivity',
-                communication: '💬 Communication',
-                development: '💻 Development',
-                ai: '🤖 AI Tools',
-                database: '🗄️ Database',
-                cloud: '☁️ Cloud'
+                frontend: 'Frontend',
+                backend: 'Backend',
+                mobile: 'Mobile',
+                design: 'Design',
+                productivity: 'Productivity',
+                communication: 'Communication',
+                development: 'Development',
+                ai: 'AI Tools',
+                database: 'Database',
+                cloud: 'Cloud'
             },
             styleLabel: 'What answer style do you prefer?',
             formality: 'Formality',
-            casual: '😎 Casual',
-            formal: '👔 Formal',
+            casual: 'Casual',
+            formal: 'Formal',
             detail: 'Level of detail',
-            concise: '⚡ Concise',
-            detailed: '📚 Detailed',
+            concise: 'Concise',
+            detailed: 'Detailed',
             promptLangLabel: 'Preferred language for answers',
-            alwaysLabel: '✅ ALWAYS I want you to:',
-            neverLabel: '❌ NEVER I want you to:',
+            alwaysLabel: 'ALWAYS I want you to:',
+            neverLabel: 'NEVER I want you to:',
             customLabel: 'Custom rules (optional)',
             customPh: 'Add any other specific instruction...',
             projectsLabel: 'What kind of projects are you working on?',
-            projectsHint: '👆 Tap a project type to add it, or skip this step.',
-            remove: '✕ Remove',
+            projectsHint: 'Tap a project type to add it, or skip this step.',
+            remove: 'Remove',
             projectNamePh: 'Project name',
             projectDescPh: 'Short description...',
-            yourPrompt: '📄 Your Master Prompt',
-            copy: '📋 Copy',
-            copied: '✓ Copied!',
+            yourPrompt: 'Your Master Prompt',
+            copy: 'Copy',
+            copied: 'Copied!',
             finalLabel: 'Final tweaks (edit freely)',
-            save: '💾 Save version',
-            saved: '✓ Saved!',
-            export: '📤 Export',
+            save: 'Save version',
+            saved: 'Saved!',
+            export: 'Export',
             prev: '← Back',
             next: 'Next →',
-            finish: '✨ Finish',
+            finish: 'Finish',
             live: 'Live'
         };
     }
@@ -110,44 +110,44 @@ function wizardChrome() {
             { id: 'experto', label: 'Experto' }
         ],
         cats: {
-            frontend: '🌐 Frontend',
-            backend: '⚙️ Backend',
-            mobile: '📱 Mobile',
-            design: '🎨 Design',
-            productivity: '📋 Productividad',
-            communication: '💬 Comunicación',
-            development: '💻 Development',
-            ai: '🤖 AI Tools',
-            database: '🗄️ Base de Datos',
-            cloud: '☁️ Cloud'
+            frontend: 'Frontend',
+            backend: 'Backend',
+            mobile: 'Mobile',
+            design: 'Design',
+            productivity: 'Productividad',
+            communication: 'Comunicación',
+            development: 'Development',
+            ai: 'AI Tools',
+            database: 'Base de Datos',
+            cloud: 'Cloud'
         },
         styleLabel: '¿Qué estilo de respuestas prefieres?',
         formality: 'Formalidad',
-        casual: '😎 Casual',
-        formal: '👔 Formal',
+        casual: 'Casual',
+        formal: 'Formal',
         detail: 'Nivel de detalle',
-        concise: '⚡ Conciso',
-        detailed: '📚 Detallado',
+        concise: 'Conciso',
+        detailed: 'Detallado',
         promptLangLabel: 'Idioma preferido para las respuestas',
-        alwaysLabel: '✅ SIEMPRE quiero que hagas:',
-        neverLabel: '❌ NUNCA quiero que hagas:',
+        alwaysLabel: 'SIEMPRE quiero que hagas:',
+        neverLabel: 'NUNCA quiero que hagas:',
         customLabel: 'Reglas personalizadas (opcional)',
         customPh: 'Agrega cualquier otra instrucción específica...',
         projectsLabel: '¿En qué tipo de proyectos estás trabajando?',
-        projectsHint: '👆 Haz click en un tipo de proyecto para agregarlo, o sáltate este paso.',
-        remove: '✕ Quitar',
+        projectsHint: 'Haz click en un tipo de proyecto para agregarlo, o sáltate este paso.',
+        remove: 'Quitar',
         projectNamePh: 'Nombre del proyecto',
         projectDescPh: 'Descripción breve...',
-        yourPrompt: '📄 Tu Master Prompt',
-        copy: '📋 Copiar',
-        copied: '✓ Copiado!',
+        yourPrompt: 'Tu Master Prompt',
+        copy: 'Copiar',
+        copied: 'Copiado!',
         finalLabel: 'Ajustes finales (edita libremente)',
-        save: '💾 Guardar versión',
-        saved: '✓ Guardado!',
-        export: '📤 Exportar',
+        save: 'Guardar versión',
+        saved: 'Guardado!',
+        export: 'Exportar',
         prev: '← Anterior',
         next: 'Siguiente →',
-        finish: '✨ Finalizar',
+        finish: 'Finalizar',
         live: 'En vivo'
     };
 }
@@ -161,7 +161,7 @@ class WizardManager {
         this.totalSteps = WIZARD_STEPS.length;
 
         // Datos del prompt
-        this.data = storage.load() || {
+        this.data = {
             name: '',
             role: '',
             roleEmoji: '',
@@ -180,7 +180,8 @@ class WizardManager {
             alwaysRules: [],
             neverRules: [],
             projects: [],
-            customNotes: ''
+            customNotes: '',
+            ...(storage.load() || {})
         };
 
         this.render();
@@ -202,20 +203,19 @@ class WizardManager {
 
     renderProgress() {
         const c = wizardChrome();
-        const stepMeta = WIZARD_STEPS[this.currentStep - 1];
         const stepCopy = c.steps[this.currentStep - 1];
         return `
             <div class="wizard-header">
                 <div class="steps-indicator">
                     ${WIZARD_STEPS.map((step, i) => `
                         <div class="step-dot ${i + 1 < this.currentStep ? 'completed' : ''} ${i + 1 === this.currentStep ? 'active' : ''}" 
-                             title="${step.emoji} ${c.steps[i].title}">
+                             title="${c.steps[i].title}">
                         </div>
                     `).join('')}
                 </div>
                 <div class="step-info text-center mb-6">
                     <span class="badge mb-2">${c.stepOf(this.currentStep, this.totalSteps)}</span>
-                    <h2 class="mb-2">${stepMeta.emoji} ${stepCopy.title}</h2>
+                    <h2 class="mb-2">${stepCopy.title}</h2>
                     <p class="text-secondary">${stepCopy.description}</p>
                 </div>
             </div>
@@ -250,7 +250,7 @@ class WizardManager {
                     <div class="chip-group" id="roles-chips">
                         ${ROLES.map(role => `
                             <button type="button" class="chip ${this.data.role === role.label ? 'active' : ''}" data-role="${role.id}" data-label="${role.label}" data-emoji="${role.emoji}" aria-pressed="${this.data.role === role.label ? 'true' : 'false'}">
-                                ${role.emoji} ${role.label}
+                                ${role.label}
                             </button>
                         `).join('')}
                     </div>
@@ -279,7 +279,7 @@ class WizardManager {
                     <div class="chip-group" id="industry-chips">
                         ${INDUSTRIES.map(ind => `
                             <button type="button" class="chip ${this.data.industry === ind.label ? 'active' : ''}" data-industry="${ind.id}" data-label="${ind.label}" data-emoji="${ind.emoji}" aria-pressed="${this.data.industry === ind.label ? 'true' : 'false'}">
-                                ${ind.emoji} ${ind.label}
+                                ${ind.label}
                             </button>
                         `).join('')}
                     </div>
@@ -347,7 +347,7 @@ class WizardManager {
                         ${COMMUNICATION_STYLES.map(style => `
                             <button type="button" class="chip ${this.data.communicationStyle === style.label ? 'active' : ''}" 
                                  data-style="${style.id}" data-label="${style.label}" aria-pressed="${this.data.communicationStyle === style.label ? 'true' : 'false'}">
-                                ${style.emoji} ${style.label}
+                                ${style.label}
                             </button>
                         `).join('')}
                     </div>
@@ -376,7 +376,7 @@ class WizardManager {
                     <div class="chip-group" data-prompt-lang-group>
                         ${['Español', 'English', 'Ambos'].map(lang => `
                             <button type="button" class="chip ${this.data.language === lang ? 'active' : ''}" data-prompt-lang="${lang}" aria-pressed="${this.data.language === lang ? 'true' : 'false'}">
-                                ${lang === 'Español' ? '🇪🇸' : lang === 'English' ? '🇺🇸' : '🌎'} ${lang}
+                                ${lang}
                             </button>
                         `).join('')}
                     </div>
@@ -430,7 +430,7 @@ class WizardManager {
                     <div class="chip-group" id="project-chips">
                         ${PROJECT_TEMPLATES.map(proj => `
                             <button type="button" class="chip" data-project="${proj.id}" data-label="${proj.label}" data-emoji="${proj.emoji}" aria-pressed="false">
-                                ${proj.emoji} ${proj.label}
+                                ${proj.label}
                             </button>
                         `).join('')}
                     </div>
@@ -452,7 +452,7 @@ class WizardManager {
         return `
             <div class="card mb-4 project-card" data-index="${index}">
                 <div class="flex justify-between items-center mb-4">
-                    <h5>${project.emoji} ${project.name}</h5>
+                    <h5>${project.name}</h5>
                     <button class="btn btn-sm btn-secondary remove-project" data-index="${index}">${c.remove}</button>
                 </div>
                 <div class="input-group mb-2">
@@ -745,7 +745,7 @@ class WizardManager {
         const prompt = generateMasterPrompt(this.data);
         this.previewContainer.innerHTML = `
             <div class="preview-header flex justify-between items-center mb-4">
-                <h5 class="text-gradient">📄 Preview</h5>
+                <h5 class="text-gradient">Preview</h5>
                 <span class="badge">${wizardChrome().live}</span>
             </div>
             <div class="preview-content">${this.escapeHtml(prompt)}</div>

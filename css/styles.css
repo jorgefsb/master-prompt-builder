@@ -115,55 +115,6 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* Digital Grid Pattern */
-.bg-grid {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image:
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 50px 50px;
-    mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
-    pointer-events: none;
-    z-index: -1;
-}
-
-/* Floating Tokens / Nodes */
-.data-node {
-    display: none;
-}
-
-@keyframes float-node {
-    0% {
-        transform: translate(0, 0) scale(1);
-    }
-
-    100% {
-        transform: translate(100px, 50px) scale(1.2);
-    }
-}
-
-.node-1 {
-    top: 10%;
-    left: 10%;
-    animation-delay: 0s;
-}
-
-.node-2 {
-    bottom: 15%;
-    right: 10%;
-    animation-delay: -5s;
-}
-
-.node-3 {
-    top: 40%;
-    right: 20%;
-    animation-delay: -10s;
-}
-
 #app {
     min-height: 100vh;
 }
@@ -562,9 +513,7 @@ a:hover {
     align-items: center;
     padding: var(--space-1) var(--space-3);
     font-size: var(--font-size-xs);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-weight: 400;
     border-radius: var(--radius-full);
     background: var(--brand-surface, #161616);
     border: 1px solid #FF6B35;
@@ -667,46 +616,6 @@ a:hover {
     .btn-lg {
         padding: var(--space-3) var(--space-6);
         font-size: var(--font-size-base);
-    }
-}
-
-/* Glass Chips for Integrations */
-.glass-chip {
-    background: var(--brand-surface, #161616);
-    border: 1px solid var(--brand-border, #8A7E70);
-    padding: 14px 28px;
-    border-radius: var(--brand-radius-pill, 999px);
-    font-weight: 700;
-    font-size: 1.05rem;
-    color: var(--color-text-primary);
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    transition: border-color var(--transition-base), transform var(--transition-base);
-    margin: 8px;
-}
-
-.glass-chip:hover {
-    background: var(--brand-surface, #161616);
-    border-color: var(--color-accent-primary);
-    transform: translateY(-2px);
-    box-shadow: none;
-    color: var(--brand-text-on-dark, #FFFFFF);
-}
-
-.chip-icon {
-    font-size: 1.3rem;
-}
-
-@media (max-width: 768px) {
-    .glass-chip {
-        padding: 8px 12px;
-        font-size: 0.85rem;
-        margin: 4px;
-    }
-
-    .data-node {
-        display: none;
     }
 }
 
@@ -904,138 +813,8 @@ img {
     text-underline-offset: 6px;
 }
 
-.product-mark {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 16px;
-    line-height: 20px;
-    color: var(--orange);
-    margin: 0 0 12px;
-}
-
-.hero-moki,
-.cta-moki {
-    margin: 0;
-    min-width: 0;
-}
-
-.hero-moki img,
-.cta-moki img {
-    display: block;
-    width: 80px;
-    height: auto;
-    transform: none;
-}
-
-.hero-moki .jz-moki,
-.cta-moki .jz-moki {
-    display: inline-block;
-    padding: 0;
-    margin: 0;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-    transform: none;
-    pointer-events: auto;
-}
-
-.cta-moki img {
-    width: min(100%, 160px);
-    margin-inline: auto;
-}
-
-.landing-page,
-.landing-hero {
+.landing-page {
     overflow-x: clip;
-    max-width: 100%;
-}
-
-.landing-hero {
-    position: relative;
-    isolation: isolate;
-    padding: 28px 16px 48px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    z-index: 5;
-}
-
-.landing-hero::before {
-    content: none;
-}
-
-.hero-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 14px;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 20px;
-    letter-spacing: 0;
-    text-transform: none;
-    white-space: nowrap;
-    background: var(--brand-surface, #161616);
-    color: var(--color-cta);
-    border: 1px solid #FF6B35;
-}
-
-.landing-hero .hero-title {
-    max-width: 950px;
-    font-size: 36px;
-    line-height: 40px;
-    font-weight: 700;
-}
-
-@media (min-width: 800px) {
-    .landing-hero .hero-title {
-        font-size: 56px;
-        line-height: 60px;
-    }
-}
-
-.hero-lead {
-    font-size: 1.05rem;
-    max-width: 750px;
-    color: var(--color-text-secondary);
-    line-height: 1.5;
-}
-
-.hero-cta-row {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-}
-
-.hero-stage {
-    width: 100%;
-    max-width: 800px;
-    position: relative;
-}
-
-.hero-visual {
-    position: relative;
-    width: 100%;
-}
-
-.hero-moki {
-    position: relative;
-    z-index: 6;
-    pointer-events: auto;
-}
-
-.hero-code {
-    padding: 24px;
-    background: var(--brand-surface, #161616);
-    border: 1px solid var(--glass-border);
-    border-radius: 20px;
-    text-align: left;
-    overflow: hidden;
-}
-
-.glass-chip {
     max-width: 100%;
 }
 
@@ -1050,17 +829,6 @@ img {
 .chip,
 .chip-group {
     scroll-margin-top: calc(var(--site-header-offset, 64px) + 12px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hero-moki .jz-moki,
-    .cta-moki .jz-moki,
-    .hero-moki img,
-    .cta-moki img {
-        animation: none !important;
-        transition: none !important;
-        transform: none !important;
-    }
 }
 
 @media (max-width: 480px) {
@@ -1143,27 +911,6 @@ img {
 }
 
 @media (max-width: 768px) {
-    #how-it-works .split-layout {
-        padding: 20px !important;
-        gap: 20px;
-    }
-
-    /* En celular las dos columnas se encimaban: van una debajo de la otra. */
-    #how-it-works .split-layout {
-        flex-direction: column;
-        align-items: stretch;
-        min-height: 0;
-    }
-
-    #how-it-works .split-layout > * {
-        flex: 0 0 auto !important;
-        width: 100%;
-    }
-
-    #how-it-works .split-layout > .card {
-        padding: 20px !important;
-    }
-
     .papacito-footer {
         padding-left: var(--space-4);
         padding-right: var(--space-4);
@@ -1205,26 +952,6 @@ img {
 
     .header-tools .btn {
         width: auto;
-    }
-
-    .landing-hero {
-        padding: 60px 20px;
-    }
-
-    .hero-lead {
-        font-size: 1.4rem;
-        line-height: 1.6;
-    }
-
-    .hero-moki {
-        position: absolute;
-        right: 0;
-        bottom: 16px;
-        margin: 0;
-    }
-
-    .hero-moki img {
-        width: 160px;
     }
 }
 
