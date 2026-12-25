@@ -1,4 +1,4 @@
-/* Binder MPB para juice 1.0.1. El menu vive en el paquete. Sin Stripe. */
+/* Binder MPB para juice 1.2.1. El menu vive en el paquete. Sin Stripe. */
 (function (d) {
     'use strict';
 
@@ -32,7 +32,7 @@
         jz.paint();
     }
 
-    /* Cada control sale una sola vez: sonido en la barra, animación en el pie. */
+    /* Cada control sale una sola vez: sonido en la barra, animación en el pie. Aquí no hay Mokis escondidos: fuera el nivel que los pide. */
     function acomodarControles() {
         var dock = d.querySelector('.jz-dock');
         var pie = d.getElementById('mpb-controles');
@@ -44,7 +44,7 @@
         } else if (sfx && tools) {
             sfx.remove();
         }
-        dock.querySelectorAll('.jz-feel, .jz-panel__sfx').forEach(function (el) {
+        dock.querySelectorAll('.jz-feel, .jz-panel__sfx, .jz-hard, .jz-hard__lock').forEach(function (el) {
             el.remove();
         });
         pie.appendChild(dock);
