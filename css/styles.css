@@ -980,6 +980,20 @@ img {
     border: 1px solid #FF6B35;
 }
 
+.landing-hero .hero-title {
+    max-width: 950px;
+    font-size: 36px;
+    line-height: 40px;
+    font-weight: 700;
+}
+
+@media (min-width: 800px) {
+    .landing-hero .hero-title {
+        font-size: 56px;
+        line-height: 60px;
+    }
+}
+
 .hero-lead {
     font-size: 1.05rem;
     max-width: 750px;
