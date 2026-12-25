@@ -221,12 +221,12 @@ class MPBApp {
                     <p class="product-mark mb-4">⚡ MPB</p>
                     <div class="animate-fade-in-up stagger-1">
                         <span class="badge hero-pill mb-4">
-                            <span data-lang="es">PARA QUIEN YA USA IA</span>
-                            <span data-lang="en" hidden>FOR PEOPLE ALREADY USING AI</span>
+                            <span data-lang="es">Para quien ya usa IA</span>
+                            <span data-lang="en" hidden>For people already using AI</span>
                         </span>
                     </div>
                     
-                    <h1 class="animate-fade-in-up stagger-2 mb-4" style="max-width: 950px; line-height: 1.1; font-size: clamp(2.5rem, 6vw, 4.2rem); font-weight: 700;">
+                    <h1 class="animate-fade-in-up stagger-2 mb-4" style="max-width: 950px; line-height: 1.1; font-size: clamp(2.25rem, 6vw, 4.2rem); font-weight: 700;">
                         <span data-lang="es">No más chats vacíos. <br> Tu IA por fin <span class="text-gradient">te conoce.</span></span>
                         <span data-lang="en" hidden>No more empty chats. <br> Your AI finally <span class="text-gradient">knows you.</span></span>
                     </h1>
@@ -263,16 +263,16 @@ class MPBApp {
                                 <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--brand-border, #8A7E70);"></div>
                                 <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--brand-accent, #FF6B35);"></div>
                                 <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--brand-text-muted, #B7B3AD);"></div>
-                                <span style="margin-left: 10px; font-size: 0.75rem; color: var(--color-text-tertiary); font-family: var(--brand-font-body, Inter, sans-serif);">mi_identidad_profesional.md</span>
+                                <span style="margin-left: 10px; font-size: 0.75rem; color: var(--color-text-tertiary); font-family: var(--brand-font-body, Inter, sans-serif);"><span data-lang="es">mi_identidad_profesional.md</span><span data-lang="en" hidden>my_professional_identity.md</span></span>
                             </div>
                             <div style="font-family: var(--brand-font-body, Inter, sans-serif); font-size: 0.9rem; line-height: 1.8;">
-                                <span style="color: var(--color-accent-primary);"># MI ARCHITECTURA MENTAL</span><br>
-                                <span style="color: var(--color-text-secondary);">Actúa como un CTO orientado a escalabilidad y seguridad.</span><br>
-                                <span style="color: var(--color-accent-primary);"># PREFERENCIAS DE COMUNICACIÓN</span><br>
-                                <span style="color: var(--color-text-secondary);">Tono directo, técnico, sin introducciones ni despedidas.</span><br>
-                                <span style="color: var(--color-accent-primary);"># REGLAS DE EJECUCIÓN</span><br>
-                                <span style="color: var(--color-text-secondary);">1. Si el código no tiene tests unitarios, no lo entregues.</span><br>
-                                <span style="color: var(--color-text-secondary);">2. Optimiza para legibilidad por encima de complejidad.</span>
+                                <span style="color: var(--color-accent-primary);"><span data-lang="es"># MI ARQUITECTURA MENTAL</span><span data-lang="en" hidden># MY MENTAL ARCHITECTURE</span></span><br>
+                                <span style="color: var(--color-text-secondary);"><span data-lang="es">Actúa como un CTO orientado a escalabilidad y seguridad.</span><span data-lang="en" hidden>Act like a CTO focused on scalability and security.</span></span><br>
+                                <span style="color: var(--color-accent-primary);"><span data-lang="es"># PREFERENCIAS DE COMUNICACIÓN</span><span data-lang="en" hidden># COMMUNICATION PREFERENCES</span></span><br>
+                                <span style="color: var(--color-text-secondary);"><span data-lang="es">Tono directo, técnico, sin introducciones ni despedidas.</span><span data-lang="en" hidden>Direct, technical tone, no intros or sign-offs.</span></span><br>
+                                <span style="color: var(--color-accent-primary);"><span data-lang="es"># REGLAS DE EJECUCIÓN</span><span data-lang="en" hidden># EXECUTION RULES</span></span><br>
+                                <span style="color: var(--color-text-secondary);"><span data-lang="es">1. Si el código no tiene tests unitarios, no lo entregues.</span><span data-lang="en" hidden>1. If the code has no unit tests, don't ship it.</span></span><br>
+                                <span style="color: var(--color-text-secondary);"><span data-lang="es">2. Optimiza para legibilidad por encima de complejidad.</span><span data-lang="en" hidden>2. Optimize for readability over complexity.</span></span>
                             </div>
                             <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 60px; background: linear-gradient(transparent, #0A0A0A); border-radius: 0 0 20px 20px;"></div>
                         </div>
@@ -296,14 +296,14 @@ class MPBApp {
                                     <span style="color: var(--brand-accent, #FF6B35); font-size: 1.2rem; font-weight: bold;">✗</span>
                                     <div>
                                         <h5 style="color: var(--color-text-primary);"><span data-lang="es">Pérdida de Tiempo (When)</span><span data-lang="en" hidden>Time lost (When)</span></h5>
-                                        <p style="font-size: 0.95rem; opacity: 0.7;"><span data-lang="es">15 minutos explicando tu contexto en cada sesión diaria.</span><span data-lang="en" hidden>15 minutes explaining your context in every daily session.</span></p>
+                                        <p style="font-size: 0.95rem; opacity: 0.85;"><span data-lang="es">15 minutos explicando tu contexto en cada sesión diaria.</span><span data-lang="en" hidden>15 minutes explaining your context in every daily session.</span></p>
                                     </div>
                                 </div>
                                 <div style="display: flex; gap: 16px; align-items: flex-start; background: var(--brand-background, #0A0A0A); border: 1px solid var(--brand-border, #8A7E70); padding: 16px; border-radius: 12px;">
                                     <span style="color: var(--brand-accent, #FF6B35); font-size: 1.2rem; font-weight: bold;">✗</span>
                                     <div>
                                         <h5 style="color: var(--color-text-primary);"><span data-lang="es">Resultados Genéricos (Why)</span><span data-lang="en" hidden>Generic results (Why)</span></h5>
-                                        <p style="font-size: 0.95rem; opacity: 0.7;"><span data-lang="es">Recibes respuestas de "manual" que no sirven para tu realidad.</span><span data-lang="en" hidden>You get textbook answers that do not fit your reality.</span></p>
+                                        <p style="font-size: 0.95rem; opacity: 0.85;"><span data-lang="es">Recibes respuestas de "manual" que no sirven para tu realidad.</span><span data-lang="en" hidden>You get textbook answers that do not fit your reality.</span></p>
                                     </div>
                                 </div>
                             </div>
@@ -311,10 +311,10 @@ class MPBApp {
                         <div class="card animate-slide-in-right" style="flex: 1; min-width: 0; background: var(--brand-background, #0A0A0A); padding: 32px;">
                             <div style="font-family: var(--brand-font-body, Inter, sans-serif); font-size: 0.9rem;">
                                 <div class="mb-4" style="color: var(--color-text-tertiary); border-bottom: 1px solid var(--brand-border, #8A7E70); padding-bottom: 8px;"><span data-lang="es">CASO REAL: SIN MASTER PROMPT</span><span data-lang="en" hidden>REAL CASE: NO MASTER PROMPT</span></div>
-                                <div class="mb-2" style="color: var(--color-accent-primary);">> Tú: Necesito el esquema de...</div>
-                                <div class="mb-4" style="opacity: 0.6;">AI: Claro, aquí tienes un ejemplo genérico usando bibliotecas que no usas...</div>
-                                <div class="mb-2" style="color: var(--color-accent-primary);">>> Tú: No, recuerda que uso SQL y preferimos...</div>
-                                <div style="color: var(--brand-accent, #FF6B35); font-weight: 700;">[TIEMPO PERDIDO: 8 MINUTOS]</div>
+                                <div class="mb-2" style="color: var(--color-accent-primary);"><span data-lang="es">&gt; Tú: Necesito el esquema de...</span><span data-lang="en" hidden>&gt; You: I need the schema for...</span></div>
+                                <div class="mb-4" style="opacity: 0.85;"><span data-lang="es">AI: Claro, aquí tienes un ejemplo genérico usando bibliotecas que no usas...</span><span data-lang="en" hidden>AI: Sure, here's a generic example using libraries you don't use...</span></div>
+                                <div class="mb-2" style="color: var(--color-accent-primary);"><span data-lang="es">&gt;&gt; Tú: No, recuerda que uso SQL y preferimos...</span><span data-lang="en" hidden>&gt;&gt; You: No, remember I use SQL and we prefer...</span></div>
+                                <div style="color: var(--brand-accent, #FF6B35); font-weight: 700;"><span data-lang="es">[TIEMPO PERDIDO: 8 MINUTOS]</span><span data-lang="en" hidden>[TIME LOST: 8 MINUTES]</span></div>
                             </div>
                         </div>
                     </div>
@@ -354,17 +354,17 @@ class MPBApp {
                             <div style="width: 200px; max-width: 100%;">
                                 <div style="font-size: 2.5rem; margin-bottom: 16px;">💼</div>
                                 <h5 style="margin-bottom: 8px;">Founders</h5>
-                                <p style="font-size: 0.85rem; opacity: 0.6;"><span data-lang="es">Estrategias alineadas a su visión de negocio.</span><span data-lang="en" hidden>Strategies aligned with their business vision.</span></p>
+                                <p style="font-size: 0.85rem; opacity: 0.85;"><span data-lang="es">Estrategias alineadas a su visión de negocio.</span><span data-lang="en" hidden>Strategies aligned with their business vision.</span></p>
                             </div>
                             <div style="width: 200px; max-width: 100%;">
                                 <div style="font-size: 2.5rem; margin-bottom: 16px;">💻</div>
                                 <h5 style="margin-bottom: 8px;">Developers</h5>
-                                <p style="font-size: 0.85rem; opacity: 0.6;"><span data-lang="es">Código que sigue su arquitectura exacta.</span><span data-lang="en" hidden>Code that follows their exact architecture.</span></p>
+                                <p style="font-size: 0.85rem; opacity: 0.85;"><span data-lang="es">Código que sigue su arquitectura exacta.</span><span data-lang="en" hidden>Code that follows their exact architecture.</span></p>
                             </div>
                             <div style="width: 200px; max-width: 100%;">
                                 <div style="font-size: 2.5rem; margin-bottom: 16px;">🖋️</div>
                                 <h5 style="margin-bottom: 8px;">Content Leads</h5>
-                                <p style="font-size: 0.85rem; opacity: 0.6;"><span data-lang="es">Tono de voz consistente en cada frase.</span><span data-lang="en" hidden>A consistent voice in every sentence.</span></p>
+                                <p style="font-size: 0.85rem; opacity: 0.85;"><span data-lang="es">Tono de voz consistente en cada frase.</span><span data-lang="en" hidden>A consistent voice in every sentence.</span></p>
                             </div>
                         </div>
                     </div>
@@ -372,7 +372,7 @@ class MPBApp {
 
                 <!-- Where: INTEGRATION -->
                 <section class="container text-center" style="padding: 80px 20px;">
-                    <p style="font-size: 0.9rem; letter-spacing: 2px; opacity: 0.5; margin-bottom: 40px; text-transform: uppercase; font-weight: 700;"><span data-lang="es">Funciona con todas las AIs</span><span data-lang="en" hidden>Works with every AI</span></p>
+                    <p style="font-size: 0.9rem; letter-spacing: 2px; opacity: 0.85; margin-bottom: 40px; text-transform: uppercase; font-weight: 700;"><span data-lang="es">Funciona con todas las AIs</span><span data-lang="en" hidden>Works with every AI</span></p>
                     <div class="flex justify-center gap-6 flex-wrap">
                         <div class="glass-chip animate-fade-in-up stagger-1">
                             <span class="chip-icon">✨</span> GPT-4o
@@ -399,7 +399,7 @@ class MPBApp {
                     <button class="btn btn-cta btn-lg jz-antic" id="start-btn-2" type="button" data-jz="jz-tap" style="padding: 24px 60px; font-size: 1.4rem; border-radius: 20px;">
                         <span data-lang="es">Comenzar Gratis</span><span data-lang="en" hidden>Start for free</span>
                     </button>
-                    <p style="margin-top: 24px; font-size: 0.85rem; opacity: 0.5;"><span data-lang="es">No requiere tarjeta de crédito • 100% Privado</span><span data-lang="en" hidden>No credit card required • 100% Private</span></p>
+                    <p style="margin-top: 24px; font-size: 0.85rem; opacity: 0.85;"><span data-lang="es">No requiere tarjeta de crédito • 100% Privado</span><span data-lang="en" hidden>No credit card required • 100% Private</span></p>
                 </section>
             </div>
         `);
