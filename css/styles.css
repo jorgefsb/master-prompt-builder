@@ -598,6 +598,10 @@ a:hover {
     margin-bottom: var(--space-8);
 }
 
+.mb-16 {
+    margin-bottom: var(--space-10);
+}
+
 .mt-4 {
     margin-top: var(--space-4);
 }
@@ -906,7 +910,7 @@ img {
     font-size: 16px;
     line-height: 20px;
     color: var(--orange);
-    margin: 0;
+    margin: 0 0 12px;
 }
 
 .hero-moki,
@@ -964,13 +968,30 @@ img {
 .hero-pill {
     display: inline-flex;
     align-items: center;
-    padding: 6px 12px;
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0;
+    text-transform: none;
     white-space: nowrap;
     background: var(--brand-surface, #161616);
     color: var(--color-cta);
     border: 1px solid #FF6B35;
+}
+
+.landing-hero .hero-title {
+    max-width: 950px;
+    font-size: 36px;
+    line-height: 40px;
+    font-weight: 700;
+}
+
+@media (min-width: 800px) {
+    .landing-hero .hero-title {
+        font-size: 56px;
+        line-height: 60px;
+    }
 }
 
 .hero-lead {
@@ -1127,6 +1148,22 @@ img {
         gap: 20px;
     }
 
+    /* En celular las dos columnas se encimaban: van una debajo de la otra. */
+    #how-it-works .split-layout {
+        flex-direction: column;
+        align-items: stretch;
+        min-height: 0;
+    }
+
+    #how-it-works .split-layout > * {
+        flex: 0 0 auto !important;
+        width: 100%;
+    }
+
+    #how-it-works .split-layout > .card {
+        padding: 20px !important;
+    }
+
     .papacito-footer {
         padding-left: var(--space-4);
         padding-right: var(--space-4);
@@ -1172,11 +1209,6 @@ img {
 
     .landing-hero {
         padding: 60px 20px;
-    }
-
-    .hero-pill {
-        font-size: 0.8rem;
-        padding: 6px 14px;
     }
 
     .hero-lead {
