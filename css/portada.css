@@ -1,0 +1,448 @@
+/* Portada de MPB y barra más tranquila. Brandkit 0.6: Outfit 700, Inter 400, tinta sobre papel. */
+[hidden] {
+    display: none !important;
+}
+
+/* ---------- Títulos ---------- */
+h1 {
+    font-size: 56px;
+    line-height: 60px;
+}
+
+h2 {
+    font-size: 40px;
+    line-height: 46px;
+}
+
+/* ---------- Barra: dos acciones con nombre y el resto en iconos ---------- */
+.ps-home .wordmark,
+.ps-bar .ps-tools > .ps-btn:not(.ps-btn--sala) .ps-btn__txt,
+.ps-bar .ps-tools > .ps-btn:not(.ps-btn--sala) .ps-kbd,
+.ps-bar .jz-dock > button > [class$="__label"] {
+    display: none;
+}
+
+.ps-crumbs [aria-current=page] {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.ps-tools .ps-acciones {
+    margin-right: 8px;
+}
+
+.ps-acciones .btn {
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: 16px;
+    border-radius: 6px;
+}
+
+.ps-acciones #how-btn {
+    background: transparent;
+    border-color: transparent;
+}
+
+.ps-acciones #how-btn:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-underline-offset: 6px;
+}
+
+.ps-bar .ps-tools > .ps-btn:not(.ps-btn--sala),
+.ps-bar .jz-dock > button {
+    width: 44px;
+    padding: 0;
+    background: transparent;
+    border-color: transparent;
+}
+
+.ps-bar .ps-tools > .ps-btn:not(.ps-btn--sala):hover,
+.ps-bar .jz-dock > button:hover,
+.ps-bar .jz-dock > button[aria-expanded=true] {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+.ps-bar .ps-tools > .lang {
+    background: transparent;
+    border-color: transparent;
+}
+
+.ps-bar .lang button[aria-pressed=true] {
+    background: transparent;
+    color: var(--brand-text-on-dark, #FFFFFF);
+    font-weight: 400;
+}
+
+/* Bocina y perillas de línea en vez de emoji. El botón ya trae su nombre en aria-label. */
+.ps-bar .jz-dock > button > span[aria-hidden],
+.jz-panel__sfx > span[aria-hidden] {
+    width: 20px;
+    height: 20px;
+    overflow: hidden;
+    text-indent: 40px;
+    white-space: nowrap;
+    background: currentColor;
+    -webkit-mask: var(--icono) center / 20px no-repeat;
+    mask: var(--icono) center / 20px no-repeat;
+}
+
+.juice-sfx {
+    --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5'/%3E%3C/svg%3E");
+}
+
+.juice-sfx[aria-pressed=true] {
+    --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11'/%3E%3C/svg%3E");
+}
+
+.jz-lvl,
+.jz-feel {
+    --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 8h8M18 8h2M4 16h2M12 16h8'/%3E%3Ccircle cx='15' cy='8' r='2.500'/%3E%3Ccircle cx='9' cy='16' r='2.500'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 860px) {
+    .ps-apps__sitio .ps-acciones .btn {
+        border-color: var(--border);
+    }
+}
+
+/* ---------- Portada ---------- */
+.landing-page p {
+    margin: 0;
+}
+
+.mpb-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: 48px;
+    align-items: center;
+    padding-block: 72px 96px;
+}
+
+.mpb-hero h1 {
+    text-wrap: balance;
+}
+
+.landing-page .mpb-lead {
+    max-width: 34em;
+    margin: 24px 0 32px;
+    font-size: 18px;
+    line-height: 28px;
+}
+
+.landing-page .btn-lg {
+    min-height: 60px;
+    padding: 16px 28px;
+    border: 0;
+    border-radius: 12px;
+    font-size: 20px;
+    line-height: 28px;
+}
+
+.landing-page .mpb-note {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+/* La hoja: lo que te llevas, a tamaño de lectura */
+.mpb-hoja {
+    position: relative;
+    padding: 32px;
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.mpb-hoja::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 32px;
+    width: 104px;
+    height: 28px;
+    background: var(--brand-kraft, #B99168);
+    transform: rotate(-3deg);
+}
+
+.mpb-hoja p {
+    color: var(--ink);
+}
+
+.mpb-hoja .mpb-hoja__archivo {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.mpb-hoja .mpb-hoja__t {
+    margin-top: 20px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 28px;
+}
+
+.mpb-hoja__fin {
+    padding-right: 116px;
+}
+
+.mpb-hoja__moki {
+    position: absolute;
+    right: -12px;
+    bottom: -28px;
+    width: 136px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.mpb-hoja__moki img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.mpb-sec {
+    padding-block: 72px;
+}
+
+.mpb-sec__head {
+    max-width: 640px;
+}
+
+.mpb-sec__head p {
+    margin-top: 16px;
+}
+
+.mpb-chats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.mpb-chat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.mpb-chat h3 {
+    margin-bottom: 8px;
+    font-size: 24px;
+    line-height: 30px;
+}
+
+.landing-page .mpb-msg {
+    max-width: 88%;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px 12px 12px 2px;
+    background: var(--surface);
+    color: var(--brand-text-on-dark, #FFFFFF);
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.landing-page .mpb-msg--tu {
+    align-self: flex-end;
+    border-color: var(--border);
+    border-radius: 12px 12px 2px 12px;
+    background: transparent;
+}
+
+.mpb-msg b {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+.landing-page .mpb-chat__fin {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.mpb-chat--con {
+    border-color: var(--paper);
+    background: var(--paper);
+}
+
+.mpb-chat--con h3,
+.landing-page .mpb-chat--con .mpb-chat__fin {
+    color: var(--ink);
+}
+
+.landing-page .mpb-chat--con .mpb-msg {
+    background: var(--ink);
+}
+
+.landing-page .mpb-chat--con .mpb-msg--tu {
+    border-color: var(--ink);
+    background: transparent;
+    color: var(--ink);
+}
+
+/* Título a la izquierda, renglones a la derecha */
+.mpb-sec--dos {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px;
+    align-items: start;
+    scroll-margin-top: 80px;
+}
+
+.mpb-sec--dos:focus {
+    outline: none;
+}
+
+.mpb-lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mpb-lista li {
+    padding-block: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.mpb-lista h3 {
+    font-size: 24px;
+    line-height: 30px;
+}
+
+.mpb-lista p {
+    margin-top: 8px;
+}
+
+.mpb-cierre {
+    padding-block: 72px 112px;
+}
+
+.mpb-cierre h2 {
+    max-width: 14em;
+    margin-bottom: 32px;
+}
+
+/* ---------- Pie ---------- */
+footer.papacito-footer {
+    display: block;
+}
+
+footer.papacito-footer .container {
+    padding-inline: 0;
+}
+
+footer.papacito-footer .wordmark {
+    color: var(--brand-text-on-dark, #FFFFFF);
+    font-size: 20px;
+}
+
+footer.papacito-footer .papacito-footer__signature {
+    white-space: nowrap;
+}
+
+footer.papacito-footer .papacito-footer__meta p:last-child {
+    max-width: 70ch;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 999px) {
+    .mpb-hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 56px;
+        padding-block: 56px 72px;
+    }
+
+    .mpb-hoja {
+        max-width: 560px;
+    }
+
+    .mpb-hoja__moki {
+        right: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 36px;
+        line-height: 40px;
+    }
+
+    h2 {
+        font-size: 28px;
+        line-height: 34px;
+    }
+
+    .mpb-hero {
+        gap: 48px;
+        padding-block: 32px 48px;
+    }
+
+    .landing-page .mpb-lead {
+        margin: 16px 0 24px;
+    }
+
+    .mpb-hero .btn-lg,
+    .mpb-cierre .btn-lg {
+        width: 100%;
+    }
+
+    .mpb-hoja,
+    .mpb-chat {
+        padding: 24px 20px;
+    }
+
+    .mpb-hoja .mpb-hoja__t {
+        font-size: 20px;
+    }
+
+    .mpb-hoja__fin {
+        padding-right: 84px;
+    }
+
+    .mpb-hoja__moki {
+        right: -4px;
+        width: 100px;
+    }
+
+    .mpb-sec {
+        padding-block: 48px;
+    }
+
+    .mpb-chats {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        margin-top: 24px;
+    }
+
+    .landing-page .mpb-msg {
+        max-width: 94%;
+    }
+
+    .mpb-sec--dos {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        scroll-margin-top: 112px;
+    }
+
+    .mpb-lista li {
+        padding-block: 20px;
+    }
+
+    .mpb-lista h3,
+    .mpb-chat h3 {
+        font-size: 20px;
+        line-height: 26px;
+    }
+
+    .mpb-cierre {
+        padding-block: 48px 72px;
+    }
+}

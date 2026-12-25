@@ -15,6 +15,15 @@
         });
     }
 
+    /* En la barra el botón de juice va sólo con icono: el globito dice para qué es. */
+    function tipJuice() {
+        d.querySelectorAll('.ps-bar .jz-lvl, .ps-bar .jz-feel').forEach(function (el) {
+            el.setAttribute('data-tip', 'Elige cuánto se anima la página');
+            el.setAttribute('data-tip-en', 'Choose how much the page animates');
+        });
+    }
+
+    d.addEventListener('DOMContentLoaded', tipJuice);
     d.addEventListener('DOMContentLoaded', paintButtons);
     d.addEventListener('mpb:paint', paintButtons);
 

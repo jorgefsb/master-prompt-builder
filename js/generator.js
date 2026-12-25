@@ -102,7 +102,7 @@ export function generateMasterPrompt(data) {
 
     // Footer
     sections.push('---');
-    sections.push(`*Generado con [MPB - Master Prompt Builder](https://mpb.app) el ${new Date().toLocaleDateString('es-ES')}*`);
+    sections.push(`*Generado con [MPB - Master Prompt Builder](https://mpb.jorgesuarez.com.mx) el ${new Date().toLocaleDateString('es-ES')}*`);
 
     return sections.join('\n');
 }

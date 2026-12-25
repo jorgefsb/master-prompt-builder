@@ -5,11 +5,9 @@ body.ps-body{padding-top:0!important}
 .bg-grid{display:none!important}
 .ps-acciones .btn{white-space:nowrap}
 
-/* MPB mete «Cómo funciona» y «Acceso VIP» en la barra, así que las migas
-   se quedan sin espacio en escritorio. A 1280px o menos bajan a una segunda
-   fila (el shell común solo lo hacía a 860px). El recorte con puntos suspensivos
-   vive en papacito-shell.css para que no se encimen a ningún ancho. */
-@media (max-width:1280px){
+/* La barra de MPB ya lleva sólo iconos a la derecha (css/portada.css), así que las migas
+   caben en la misma fila desde 1000 px. Más abajo pasan a una segunda fila. */
+@media (max-width:1000px){
   .ps-crumbs{order:9;flex-basis:100%;overflow-x:auto;scrollbar-width:none}
   .ps-bar .os-chrome-row,.ps-bar__row{flex-wrap:wrap}
 }
